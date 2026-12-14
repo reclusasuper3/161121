@@ -106,21 +106,86 @@ const mensajes = [
   "No importa dónde estemos: siempre somos D + T."
 ];
 
+// todo check important dates
 const misiones = [
   ["La foto del día", "Haz una foto de algo que te haya gustado hoy. Guárdala para enseñármela cuando hablemos.", 0],
+
   ["Elige nuestra cita", "Piensa qué plan quieres que hagamos en cuanto volvamos a estar juntos.", 7],
-  ["Un recuerdo desbloqueado", "Busca una foto nuestra antigua y acuérdate de qué pasó ese día.", 14],
+
+  ["Un recuerdo desbloqueado", "Busca una foto nuestra antigua y acuérdate de qué pasó ese día. Cuéntame qué es lo que más recuerdas.", 14],
+
   ["Banda sonora", "Elige una canción que te recuerde a nosotros. Luego me cuentas por qué.", 21],
-  ["La pregunta importante", "¿Qué es lo primero que quieres hacer cuando nos abracemos?", 28],
+
+  ["La pregunta importante", "¿Qué es lo primero que quieres hacer cuando nos abracemos? Piensa en todos los detalles.", 28],
+
   ["Expediente Dani", "Describe nuestra relación como si fueras el presidente de la comunidad de Aquí no hay quien viva.", 35],
+
   ["Un plan australiano", "Haz algo nuevo esta semana. Quiero una historia que todavía no me hayas contado.", 42],
-  ["El top 5", "Haz mentalmente un top 5 de tus momentos favoritos conmigo.", 49],
+
+  ["El top 5", "Haz mentalmente un top 5 de tus momentos favoritos conmigo. A ver si coincidimos en alguno.", 49],
+
   ["Mensaje al futuro", "Piensa qué le dirías al Dani que estará leyendo esto el día antes de volver.", 56],
+
   ["Cuenta atrás emocional", "Elige qué comida, película o plan tiene que inaugurar nuestro reencuentro.", 63],
+
   ["La misión abrazo", "Guarda toda la energía para el abrazo más largo de la historia.", 70],
-  ["Último informe", "Prepara tu resumen de la aventura. Quiero todos los detalles, hasta los absurdos.", 77]
+
+  ["Último informe", "Prepara tu resumen de la aventura. Quiero todos los detalles, hasta los absurdos.", 77],
+
+  ["Mi pequeño cotilla", "Cuéntame tres cosas que te hayan pasado esta semana y que normalmente no me contarías.", 84],
+
+  ["Si estuviéramos juntos...", "Describe cómo sería un día perfecto conmigo si hoy pudiéramos estar en el mismo sitio.", 91],
+
+  ["El reto musical", "Mándame una canción que creas que todavía no conozco y que debería escuchar sí o sí.", 98],
+
+  ["Tres razones", "Dime tres pequeñas cosas que hago y que te encantan, aunque quizás nunca me las hayas dicho.", 105],
+
+  ["Turista por un día", "Enséñame mediante fotos o vídeos tres lugares de tu ciudad que te gustaría enseñarme en persona.", 112],
+
+  ["El recuerdo inesperado", "Cuéntame un momento nuestro que recuerdes mucho y que creas que yo ya he olvidado.", 119],
+
+  ["Cita sin hablar", "Envíame una foto, un vídeo o una canción que explique cómo te sientes hoy sin utilizar palabras.", 126],
+
+  ["El interrogatorio", "Hazme cinco preguntas que siempre hayas querido hacerme y que nunca se te hayan ocurrido.", 133],
+
+  ["Nuestra cápsula del tiempo", "Escribe un pequeño mensaje sobre cómo estamos ahora y guárdalo para leerlo cuando volvamos a estar juntos.", 140],
+
+  ["El ranking polémico", "Haz un ranking de nuestros cinco momentos más divertidos. ¡Y defiende tus elecciones!", 147],
+
+  ["Un detalle inesperado", "Prepara algo pequeño para sorprenderme esta semana. No hace falta que sea material, lo importante es el detalle.", 154],
+
+  ["Nuestro próximo viaje", "Elige un destino al que te gustaría que fuéramos juntos y prepara mentalmente nuestro viaje ideal.", 161],
+
+  ["La confesión", "Cuéntame algo bonito que hayas pensado sobre nosotros últimamente y que todavía no me hayas dicho.", 168],
+
+  ["El reto de los vídeos", "Graba tres vídeos cortitos durante tu semana enseñándome momentos de tu día a día.", 175],
+
+  ["¿Qué prefieres?", "Prepara diez preguntas de '¿qué prefieres?' para que juguemos juntos. Algunas fáciles y otras imposibles.", 182],
+
+  ["Nuestro museo", "Elige tres objetos que tengas cerca y que te recuerden a mí o a algún momento nuestro. Explícame su historia.", 189],
+
+  ["La cita ideal", "Organiza una cita a distancia para los dos. Esta vez te encargas tú de pensar todos los detalles.", 196],
+
+  ["Carta de amor", "Escríbeme unas líneas explicándome qué es lo que más te gusta de lo que estamos construyendo juntos.", 203],
+
+  ["El futuro nos espera", "Imagina cómo será nuestra vida dentro de un año. Cuéntame tres cosas que te gustaría que hubieran pasado.", 210],
+
+  ["El reto de la imitación", "Imita alguna frase, gesto o manía mía y grábate. Quiero comprobar lo bien que me conoces.", 217],
+
+  ["Una playlist para nosotros", "Crea una pequeña playlist con cinco canciones que representen nuestra historia y ponle un nombre especial.", 224],
+
+  ["Lo que he aprendido", "Dime tres cosas que hayas aprendido sobre ti o sobre nuestra relación durante este tiempo a distancia.", 231],
+
+  ["El vale especial", "Regálame un vale para hacer algo juntos cuando nos veamos. Puede ser cualquier cosa, pero tienes que cumplirlo.", 238],
+
+  ["La recta final", "Busca una foto nuestra que te haga sonreír automáticamente. Quiero saber por qué la has elegido.", 245],
+
+  ["Preparando el reencuentro", "Haz una lista de diez cosas que quieres hacer conmigo cuando por fin estemos juntos otra vez.", 252],
+
+  ["Ya casi estamos", "Piensa en todo lo que hemos vivido estos meses y dime qué es lo que más orgulloso te hace sentir de nosotros.", 259]
 ];
 
+// todo check q quiero hacer aqui
 const capitulos = [
   ["El comienzo", "Una carta para empezar esta aventura con un abrazo enorme.", 0],
   ["Nuestro museo", "Un pequeño paseo por recuerdos que me hacen sonreír.", 31],
@@ -133,14 +198,21 @@ const capitulos = [
 ];
 
 const plans = [
-  ["Cita de cine", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
-  ["Cita de cine1", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
-  ["Cita de cine2", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
-  ["Cita de cine3", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
-  ["Cita de cine4", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
-  ["Cita de cine5", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
-  ["Cita de cine6", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
-  ["Cita de cine7", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."]
+  ["Noche de preguntas", "Preparamos preguntas para hacernos mutuamente: algunas profundas, otras divertidas y otras un poquito comprometidas. ¡La idea es descubrir cosas nuevas del otro!"],
+
+  ["Cita de cocina", "Elegimos una receta y cocinamos lo mismo cada uno desde su casa. Aunque está claro quien lo hará mejor..."],
+
+  ["Noche de juegos", "Jugamos juntos a algún juego online. Escoge cuál!"],
+
+  ["Cita de recuerdos", "Elegimos fotos y vídeos de nuestros momentos juntos y los vemos mientras recordamos anécdotas, viajes y momentos especiales."],
+
+  ["Cita de cine", "Elegimos una película que nos guste a los dos y la vemos a la vez. A ver quién se ríe más o quién llora primero."],
+
+  ["Nuestra lista de sueños", "Creamos una lista compartida con todas las cosas que queremos hacer juntos: viajes, experiencias, restaurantes, aventuras y pequeños caprichos."],
+
+  ["Cita sorpresa", "Cada uno prepara una pequeña sorpresa para el otro: puede ser una carta, una playlist, un vídeo, un dibujo o cualquier detalle especial."],
+
+  ["Un día en tu vida", "Nos grabamos pequeños vídeos durante nuestro día y se los enviamos al otro. Así podemos compartir momentos cotidianos y sentirnos un poquito más cerca."]
 ];
 
 const colors = [
