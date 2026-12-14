@@ -1,0 +1,15 @@
+D + T — OUR LITTLE UNIVERSE
+
+1. Abre index.html en tu navegador para probar la web.
+2. Añade tus fotos en assets/fotos con estos nombres:
+   foto1.jpg, foto2.jpg, foto3.jpg
+3. Si quieres incluir audios, guárdalos en assets/audios y luego se puede añadir un reproductor.
+4. Fecha de salida configurada: 13/01/2027.
+5. Reencuentro configurado: 13/09/2027.
+
+IMPORTANTE:
+- La web funciona automáticamente por fechas y no necesita que la actualices desde Australia.
+- Las misiones marcadas y la votación se guardan en el navegador/dispositivo de Dani (no se sincronizan con otros dispositivos).
+- Los desbloqueos por fecha se calculan con la fecha del dispositivo. Si cambia la fecha del móvil, puede alterar lo que aparece.
+- Si la publicas en GitHub Pages, cualquiera que tenga el enlace podrá verla. No es una web privada ni tiene contraseña.
+- El contenido de mensajes, cartas y capítulos está en script.js para que puedas personalizarlo antes de publicar.

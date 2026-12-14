@@ -1,0 +1,369 @@
+// D + T — todo el contenido queda preparado antes del viaje.
+// Fecha de salida: 13 enero 2027. Reencuentro estimado: 13 septiembre 2027.
+const FECHA_SALIDA = "2027-01-13";
+const FECHA_REGRESO = "2027-09-13";
+const MS_DIA = 24 * 60 * 60 * 1000;
+
+function fechaLocal(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d, 0, 0, 0);
+}
+function hoyLocal() {
+  const n = new Date();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function diasDesdeSalida() {
+  return Math.floor((hoyLocal() - fechaLocal(FECHA_SALIDA)) / MS_DIA);
+}
+function formatoFecha(date) {
+  return date.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+}
+
+// 80 mensajes preparados de antemano. El botón elige uno al azar y evita repetir
+// el último que ha aparecido en este mismo navegador.
+const mensajes = [
+  "Te echo de menos, mi cuchicú. Pero cada día que pasa es un día menos para volver a abrazarte.",
+  "Ojalá pudiera aparecer ahora mismo, darte un beso y quedarme un ratito más.",
+  "Aunque hoy estemos lejos, sigues siendo mi persona favorita. Así de fácil.",
+  "Un recordatorio por si se te olvida: te quiero muchísimo.",
+  "Estoy muy orgullosa de ti. Disfruta, descubre y vive cosas increíbles. Yo te espero aquí.",
+  "La distancia es un rollo, pero tú y yo somos más cabezotas que ella.",
+  "Si pudiera teletransportarme, ahora mismo estaría robándote un abrazo.",
+  "No hace falta que hoy sea un día perfecto. Solo acuérdate de que te quiero.",
+  "Te mando un beso de esos que empiezan siendo uno y terminan siendo veinte.",
+  "Nos quedan tantas cosas por hacer que ocho meses no nos dan ni para empezar.",
+  "Mi plan favorito sigue siendo cualquier plan en el que estés tú.",
+  "Un poquito de por favor: no te olvides de lo muchísimo que te quiero.",
+  "Qué fuerte, qué fuerte, qué fuerte… ¡que tengo al novio más bonito del mundo!",
+  "Hoy también te elegiría a ti. Y mañana. Y todos los días.",
+  "Cierra los ojos un segundo: imagina que te estoy dando un abrazo larguísimo.",
+  "No estás solo, aunque el mapa diga que hay un océano entre nosotros.",
+  "Espero que hoy te pase algo bonito. Y si no, te guardo yo algo bonito para cuando vuelvas.",
+  "Te quiero en España, en Australia y en cualquier coordenada del planeta.",
+  "Tengo muchas ganas de escuchar todas tus historias. No te dejes ninguna.",
+  "Eres mi hogar favorito, incluso cuando mi hogar está a miles de kilómetros.",
+  "Si hoy me echas de menos, estamos empatados. Yo también lo hago.",
+  "Un día menos. Un abrazo más cerca.",
+  "Ojalá pudiera darte un beso en la frente y decirte que todo va a ir bien.",
+  "No sabes la sonrisa que se me pone cuando pienso en ti.",
+  "Prometo compensar todos estos abrazos pendientes. Ve haciendo sitio.",
+  "Te mando amor en formato digital. El abrazo en persona está en camino.",
+  "Acuérdate de comer, dormir y ser tan maravilloso como siempre. En ese orden, si puede ser.",
+  "La comunidad de vecinos informa: se te echa muchísimo de menos.",
+  "No hay distancia que pueda con nuestro nivel de tontería.",
+  "Si esto fuera Aquí no hay quien viva, ya habría una junta extraordinaria para traerte de vuelta.",
+  "Me encantas. Por si hoy nadie te lo había dicho.",
+  "Estoy contando los días, pero también quiero que disfrutes cada uno de ellos.",
+  "No te preocupes por echarme de menos. Es una actividad que hacemos los dos.",
+  "Te guardo todos los besos que no te puedo dar hoy.",
+  "Me hace feliz saber que estás viviendo una aventura enorme. Y me hace aún más feliz saber que luego nos reencontramos.",
+  "Eres mi casualidad favorita y mi elección de todos los días.",
+  "Si pudiera enviarte algo por aquí, sería un abrazo que durase hasta que te durmieras.",
+  "No olvides que tienes a alguien al otro lado del mundo que está pensando en ti.",
+  "Hoy te toca recibir una dosis extra de amor. No se admiten devoluciones.",
+  "Qué suerte la mía de coincidir contigo en este planeta tan grande.",
+  "Un poquito de paciencia, un poquito de amor y muchísimas ganas de verte.",
+  "No importa cuántas horas de vuelo haya: siempre voy a querer llegar hasta ti.",
+  "Te quiero hasta Australia y vuelta. Y eso que el viaje es largo.",
+  "Cuando vuelvas tenemos que recuperar todos los cafés, paseos y abrazos pendientes.",
+  "No hace falta que seas fuerte todo el rato. También puedes tener días de echarme de menos.",
+  "Te mando un beso. Bueno, cinco. Vale, todos.",
+  "Eres mi persona para las cosas importantes y para las tonterías más absurdas.",
+  "Espero que esta pequeña web te haga sentir un poquito más cerca de mí.",
+  "No hay actualización que supere verte en persona. Esa será la mejor versión.",
+  "Si hoy necesitas una señal, aquí la tienes: te quiero y nos veremos pronto.",
+  "Te echo de menos de una forma muy poco elegante y bastante intensa.",
+  "No te olvides de mirar el cielo alguna vez. El mío también está por ahí.",
+  "Me encanta imaginar todas las historias que me contarás cuando vuelvas.",
+  "Incluso desde lejos sigues siendo mi primera opción para contarte cualquier tontería.",
+  "Tú vive la aventura. Yo voy guardando ganas de abrazarte.",
+  "La distancia no tiene ni idea de con quién se ha metido.",
+  "Hoy te mando un beso australiano-español, edición limitada.",
+  "No sé qué estarás haciendo ahora, pero espero que estés sonriendo.",
+  "Gracias por ser tú. Qué suerte tenerte, mi cuchicú.",
+  "No hay kilómetros suficientes para hacer que te quiera menos.",
+  "Una cosa está clara: el reencuentro va a ser de película.",
+  "Si necesitas un descanso, imagina que estamos en el sofá sin hacer absolutamente nada. Mi planazo.",
+  "Te quiero cuando estás cerca y te quiero exactamente igual cuando estás lejos.",
+  "Que nadie te quite las ganas de descubrir el mundo. Yo estoy aquí, animándote.",
+  "Me debes muchos abrazos. He empezado una lista y no tiene final.",
+  "No te preocupes: sigo siendo tu fan número uno, incluso desde otro huso horario.",
+  "Ojalá este mensaje te encuentre en un momento en el que necesitabas un poquito de cariño.",
+  "A veces lo más bonito de un viaje es saber quién te espera al volver.",
+  "Estoy deseando que llegue el día de volver a decirte esto sin una pantalla de por medio.",
+  "Eres un sí enorme en un mundo lleno de quizá.",
+  "Te mando un abrazo apretado. De los que recolocan hasta las ideas.",
+  "No hace falta hacer nada especial hoy. Con que estés bien, me vale.",
+  "Me haces falta en las pequeñas cosas: una mirada, una risa, una tontería compartida.",
+  "La próxima vez que nos veamos pienso abrazarte antes incluso de decir hola.",
+  "Este mensaje es una excusa para recordarte que te quiero. No necesitaba una excusa, pero bueno.",
+  "Te quiero, te admiro y estoy deseando verte. En ese orden y todos a la vez.",
+  "Un día más cerca de nuestro abrazo. ¡Vamos, equipo!",
+  "Si has llegado hasta aquí, misión cumplida: ya tienes un beso mío.",
+  "Mi cuchicú favorito. Sí, tú. Que tengas un día precioso.",
+  "No importa dónde estemos: siempre somos D + T."
+];
+
+const misiones = [
+  ["La foto del día", "Haz una foto de algo que te haya gustado hoy. Guárdala para enseñármela cuando hablemos.", 0],
+  ["Elige nuestra cita", "Piensa qué plan quieres que hagamos en cuanto volvamos a estar juntos.", 7],
+  ["Un recuerdo desbloqueado", "Busca una foto nuestra antigua y acuérdate de qué pasó ese día.", 14],
+  ["Banda sonora", "Elige una canción que te recuerde a nosotros. Luego me cuentas por qué.", 21],
+  ["La pregunta importante", "¿Qué es lo primero que quieres hacer cuando nos abracemos?", 28],
+  ["Expediente Dani", "Describe nuestra relación como si fueras el presidente de la comunidad de Aquí no hay quien viva.", 35],
+  ["Un plan australiano", "Haz algo nuevo esta semana. Quiero una historia que todavía no me hayas contado.", 42],
+  ["El top 5", "Haz mentalmente un top 5 de tus momentos favoritos conmigo.", 49],
+  ["Mensaje al futuro", "Piensa qué le dirías al Dani que estará leyendo esto el día antes de volver.", 56],
+  ["Cuenta atrás emocional", "Elige qué comida, película o plan tiene que inaugurar nuestro reencuentro.", 63],
+  ["La misión abrazo", "Guarda toda la energía para el abrazo más largo de la historia.", 70],
+  ["Último informe", "Prepara tu resumen de la aventura. Quiero todos los detalles, hasta los absurdos.", 77]
+];
+
+const capitulos = [
+  ["El comienzo", "Una carta para empezar esta aventura con un abrazo enorme.", 0],
+  ["Nuestro museo", "Un pequeño paseo por recuerdos que me hacen sonreír.", 31],
+  ["Cosas que te diría", "Palabras que quizá no te digo cada día, pero que siento siempre.", 59],
+  ["La comunidad de vecinos", "Un expediente muy serio sobre dos personas bastante poco serias.", 90],
+  ["A tantos kilómetros", "Una postal para recordarte que seguimos en el mismo equipo.", 120],
+  ["Nuestro futuro", "Planes, citas y pequeñas promesas para cuando vuelvas.", 151],
+  ["Expediente Dani", "Un archivo confidencial con pruebas de que eres mi persona favorita.", 181],
+  ["La vuelta a casa", "La última carta antes del abrazo que llevamos meses esperando.", 212]
+];
+
+const cartas = {
+  hardDay: "Mi amor, si estás leyendo esto en un día difícil, para un segundo. Respira. No tienes que poder con todo ni tenerlo todo claro. Estoy orgullosa de ti, de lo valiente que eres y de todo lo que estás viviendo. Aunque no pueda abrazarte ahora mismo, estoy contigo. Te quiero muchísimo. — Teia ♡",
+  laugh: "COMUNICADO OFICIAL DE LA COMUNIDAD D + T: Se informa al señor Dani de que está terminantemente prohibido ponerse triste durante más de lo estrictamente necesario. La presidenta Teia recomienda una dosis de tonterías, una sonrisa y recordar que eres un poco desastre, pero MI desastre favorito. ¡Un poquito de por favor! ♡"
+};
+
+const misionesCompletadas = JSON.parse(localStorage.getItem("dt_misiones") || "[]");
+const capitulosAbiertos = JSON.parse(localStorage.getItem("dt_capitulos") || "[]");
+
+function actualizarCuentaAtras() {
+  const ahora = new Date();
+  const destino = new Date(`${FECHA_REGRESO}T00:00:00`);
+  let diferencia = Math.max(0, destino - ahora);
+  const dias = Math.floor(diferencia / 86400000); diferencia %= 86400000;
+  const horas = Math.floor(diferencia / 3600000); diferencia %= 3600000;
+  const minutos = Math.floor(diferencia / 60000); diferencia %= 60000;
+  const segundos = Math.floor(diferencia / 1000);
+  const el = document.getElementById("countdown");
+  if (el) el.innerHTML = `<div><strong>${dias}</strong><span>DÍAS</span></div><div><strong>${String(horas).padStart(2,"0")}</strong><span>HORAS</span></div><div><strong>${String(minutos).padStart(2,"0")}</strong><span>MIN</span></div><div><strong>${String(segundos).padStart(2,"0")}</strong><span>SEG</span></div>`;
+  document.getElementById("returnDate").textContent = `Reencuentro previsto: ${formatoFecha(fechaLocal(FECHA_REGRESO))}`;
+}
+actualizarCuentaAtras(); setInterval(actualizarCuentaAtras, 1000);
+
+let ultimoMensaje = Number(localStorage.getItem("dt_ultimo_mensaje") || -1);
+function mostrarMensaje() {
+  let index = Math.floor(Math.random() * mensajes.length);
+  if (mensajes.length > 1 && index === ultimoMensaje) index = (index + 1 + Math.floor(Math.random() * (mensajes.length - 1))) % mensajes.length;
+  ultimoMensaje = index; localStorage.setItem("dt_ultimo_mensaje", String(index));
+  document.getElementById("messageText").textContent = `“${mensajes[index]}”`;
+  document.getElementById("messageSignature").textContent = "Con amor, Teia ♡";
+  document.getElementById("messageCount").textContent = `Mensajito ${index + 1} de ${mensajes.length} · Siempre puedes volver a pedir otro.`;
+}
+document.getElementById("messageButton").addEventListener("click", mostrarMensaje);
+
+document.querySelectorAll("[data-letter]").forEach(btn => btn.addEventListener("click", () => {
+  const out = document.getElementById("letterOutput"); out.hidden = false; out.textContent = cartas[btn.dataset.letter]; out.scrollIntoView({behavior:"smooth",block:"center"});
+}));
+
+function renderMisiones() {
+  const elapsed = diasDesdeSalida();
+  const container = document.getElementById("missionList");
+  container.innerHTML = "";
+  misiones.forEach(([title, desc, day], i) => {
+    const unlocked = elapsed >= day;
+    const done = misionesCompletadas.includes(i);
+    const item = document.createElement("article");
+    item.className = `mission ${unlocked ? "" : "locked"}`;
+    item.innerHTML = `<span class="mission-number">${String(i+1).padStart(2,"0")}</span><div><h3>${unlocked ? title : "Misión por desbloquear"}</h3><p>${unlocked ? desc : `Se desbloquea el ${formatoFecha(new Date(fechaLocal(FECHA_SALIDA).getTime() + day*MS_DIA))}`}</p></div><span class="mission-status">${!unlocked ? "🔒" : done ? "✓ HECHA" : "DISPONIBLE"}</span>`;
+    if (unlocked && !done) {
+      const button = document.createElement("button"); button.className = "text-button"; button.textContent = "Marcar como hecha ✓";
+      button.addEventListener("click", () => { misionesCompletadas.push(i); localStorage.setItem("dt_misiones", JSON.stringify(misionesCompletadas)); renderMisiones(); });
+      item.querySelector("div").appendChild(button);
+    }
+    container.appendChild(item);
+  });
+}
+function renderCapitulos() {
+  const elapsed = diasDesdeSalida();
+  const container = document.getElementById("chapterGrid"); container.innerHTML = "";
+  capitulos.forEach(([title, desc, day], i) => {
+    const unlocked = elapsed >= day;
+    const date = new Date(fechaLocal(FECHA_SALIDA).getTime() + day*MS_DIA);
+    const item = document.createElement("article"); item.className = `chapter ${unlocked ? "" : "locked"}`;
+    item.innerHTML = `<span class="lock">${unlocked ? "✉" : "🔒"}</span><div><p class="chapter-date">${unlocked ? "YA PUEDES ABRIR · " : "SE ABRE · "}${formatoFecha(date)}</p><h3>${unlocked ? title : `Sobre ${String(i+1).padStart(2,"0")}`}</h3><p>${unlocked ? desc : "Una sorpresa está esperando dentro."}</p></div>`;
+    if (unlocked) item.style.cursor = "pointer";
+    item.addEventListener("click", () => {
+      if (!unlocked) return;
+      const modal = document.getElementById("modal"); document.getElementById("modalContent").innerHTML = `<h3>${title}</h3><p>${desc}</p><p>${capituloContenido[i]}</p>`;
+      modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
+    });
+    container.appendChild(item);
+  });
+}
+const capituloContenido = [
+  "Mi cuchicú: empieza una aventura nueva y quiero que la vivas con todas tus ganas. Esta web es un rinconcito nuestro para que, cuando quieras, puedas encontrarme un poquito más cerca. Te quiero. — Teia ♡",
+  "Este museo tiene una norma: aquí no se juzgan los peinados, las caras raras ni las fotos movidas. Todo es patrimonio histórico de D + T.",
+  "Te diría que te echo de menos, que estoy orgullosa de ti y que me encanta que estés viviendo algo tan grande. Y también te diría que vuelvas pronto a darme la lata.",
+  "Acta oficial: se reconoce a Dani y Teia como miembros fundadores de la comunidad más exclusiva. Cuota mensual: besos. Sanción por no dar abrazos: una junta extraordinaria.",
+  "Aunque estés al otro lado del mundo, seguimos mirando el mismo cielo. Esta postal es un recordatorio de que estoy contigo en cada aventura.",
+  "Tenemos pendiente una lista enorme de planes. No hace falta hacerlos todos el primer día… aunque tampoco pienso descartar esa posibilidad.",
+  "Tras una investigación exhaustiva, el expediente concluye que Dani es oficialmente la persona favorita de Teia. Caso cerrado.",
+  "Lo hemos conseguido, mi amor. Ahora toca cambiar los mensajes por abrazos, los kilómetros por paseos y la cuenta atrás por estar juntos. Ven aquí. ♡"
+];
+renderMisiones(); renderCapitulos();
+
+// Test sencillo
+const preguntas = [
+  {q:"¿Cuál es mi apodo favorito para ti?",a:["Mi cuchicú","Señor vecino","Capitán"],correct:0},
+  {q:"¿Qué serie merece una mención honorífica en nuestra relación?",a:["Friends","Aquí no hay quien viva","The Office"],correct:1},
+  {q:"¿Cuál es mi plan favorito?",a:["Cualquier plan contigo","Hacer papeleo","Ordenar calcetines"],correct:0}
+];
+let preguntaActual = 0, puntos = 0;
+document.getElementById("quizButton").addEventListener("click", () => { preguntaActual=0; puntos=0; mostrarPregunta(); });
+function mostrarPregunta() {
+  const area = document.getElementById("quizArea");
+  if (preguntaActual >= preguntas.length) { area.innerHTML = `<p><strong>Resultado: ${puntos}/${preguntas.length}</strong><br>${puntos===3 ? "Presidente vitalicio de la comunidad. ¡Qué fuerte!" : "Tendremos que repasar el reglamento de la comunidad… ¡Un poquito de por favor!"}</p>`; return; }
+  const q = preguntas[preguntaActual];
+  area.innerHTML = `<p><strong>${preguntaActual+1}/${preguntas.length}.</strong> ${q.q}</p>` + q.a.map((a,i)=>`<button data-answer="${i}">${a}</button>`).join("");
+  area.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(Number(b.dataset.answer)===q.correct)puntos++;preguntaActual++;mostrarPregunta();}));
+}
+
+// Votación local del navegador/dispositivo.
+const voteSaved = localStorage.getItem("dt_vote");
+if (voteSaved) { document.getElementById("pollResult").textContent = `Tu voto: ${voteSaved} ♡`; document.querySelectorAll("[data-vote]").forEach(b=>{if(b.dataset.vote===voteSaved)b.classList.add("selected");}); }
+document.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("dt_vote",b.dataset.vote);document.getElementById("pollResult").textContent=`Voto guardado: ${b.dataset.vote} ♡`;document.querySelectorAll("[data-vote]").forEach(x=>x.classList.toggle("selected",x===b));}));
+
+// Menú móvil y modal
+document.getElementById("menuButton").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+function closeModal(){const m=document.getElementById("modal");m.classList.remove("open");m.setAttribute("aria-hidden","true");}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+
+// Si abre la web antes del 13/01/2027, los contenidos programados permanecen bloqueados.
+
+
+(() => {
+  const canvas = document.getElementById("dateWheel");
+  const button = document.getElementById("spinButton");
+  const result = document.getElementById("wheelResult");
+
+  if (!canvas || !button || !result) return;
+
+  const ctx = canvas.getContext("2d");
+  const plans = [
+    ["Movie night", "Elegimos una película y la vemos a la vez."],
+    ["Cook with me", "Preparamos la misma receta por videollamada."],
+    ["Questions date", "Una cita llena de preguntas para conocernos aún más."],
+    ["Game night", "Jugamos juntos a algo y el perdedor tiene un castigo."],
+    ["Memory lane", "Recordamos nuestras mejores aventuras y fotos."],
+    ["Virtual dinner", "Cenamos juntos, cada uno desde su país."],
+    ["Playlist date", "Creamos una playlist con canciones que nos recuerden al otro."],
+    ["ANHQV night", "Un capítulo de Aquí no hay quien viva y muchos comentarios."],
+    ["Dream together", "Planeamos nuestro próximo viaje juntos."],
+    ["Surprise date", "Cada uno prepara una sorpresa para el otro."]
+  ];
+
+  const colors = [
+    "#d9c6b5", "#b8a18e", "#e7d9ca", "#c5b4a4",
+    "#a9917e", "#e0d0c0", "#cbb9a8", "#ad9987",
+    "#e8dccc", "#c1aa97"
+  ];
+
+  const center = 250;
+  const radius = 235;
+  const slice = Math.PI * 2 / plans.length;
+  let rotation = 0;
+  let spinning = false;
+
+  function drawWheel() {
+    ctx.clearRect(0, 0, 500, 500);
+
+    plans.forEach((plan, i) => {
+      const start = rotation + i * slice - Math.PI / 2;
+      const end = start + slice;
+
+      ctx.beginPath();
+      ctx.moveTo(center, center);
+      ctx.arc(center, center, radius, start, end);
+      ctx.closePath();
+      ctx.fillStyle = colors[i];
+      ctx.fill();
+      ctx.strokeStyle = "#f5f0e9";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(center, center);
+      ctx.rotate(start + slice / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#51463c";
+      ctx.font = "13px Arial";
+      ctx.fillText(plan[0], radius - 18, 5);
+      ctx.restore();
+    });
+
+    ctx.beginPath();
+    ctx.arc(center, center, 24, 0, Math.PI * 2);
+    ctx.fillStyle = "#766454";
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = "19px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("♡", center, center);
+  }
+
+  drawWheel();
+
+  button.addEventListener("click", () => {
+    if (spinning) return;
+
+    spinning = true;
+    button.disabled = true;
+    button.textContent = "SPINNING...";
+
+    const winner = Math.floor(Math.random() * plans.length);
+    const extraTurns = 6 + Math.random() * 3;
+    const targetRotation =
+      Math.PI * 2 * extraTurns +
+      (Math.PI * 2 - (winner + 0.5) * slice);
+
+    const startRotation = rotation;
+    const finalRotation = startRotation + targetRotation;
+    const duration = 4500;
+    const startTime = performance.now();
+
+    function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 4);
+
+      rotation = startRotation +
+        (finalRotation - startRotation) * ease;
+
+      drawWheel();
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        rotation = finalRotation % (Math.PI * 2);
+        drawWheel();
+
+        result.innerHTML = `
+          <span>OUR NEXT DATE ♡</span>
+          <h3>${plans[winner][0]}</h3>
+          <p>${plans[winner][1]}</p>
+          <p><strong>La distancia no nos quita las citas, mi cuchicú.</strong></p>
+        `;
+
+        spinning = false;
+        button.disabled = false;
+        button.textContent = "SPIN AGAIN ♡";
+      }
+    }
+
+    requestAnimationFrame(animate);
+  });
+})();
