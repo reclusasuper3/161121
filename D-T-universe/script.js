@@ -1,8 +1,10 @@
 // D + T — todo el contenido queda preparado antes del viaje.
 // Fecha de salida: 13 enero 2027. Reencuentro estimado: 13 septiembre 2027.
 const FECHA_SALIDA = "2027-01-13";
-const FECHA_REGRESO = "2027-09-13";
+const FECHA_REGRESO = "2027-05-01";
 const MS_DIA = 24 * 60 * 60 * 1000;
+
+let rotation = 0; // Global variable to track the current rotation of the wheel
 
 function fechaLocal(iso) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -130,10 +132,27 @@ const capitulos = [
   ["La vuelta a casa", "La última carta antes del abrazo que llevamos meses esperando.", 212]
 ];
 
-const cartas = {
-  hardDay: "Mi amor, si estás leyendo esto en un día difícil, para un segundo. Respira. No tienes que poder con todo ni tenerlo todo claro. Estoy orgullosa de ti, de lo valiente que eres y de todo lo que estás viviendo. Aunque no pueda abrazarte ahora mismo, estoy contigo. Te quiero muchísimo. — Teia ♡",
-  laugh: "COMUNICADO OFICIAL DE LA COMUNIDAD D + T: Se informa al señor Dani de que está terminantemente prohibido ponerse triste durante más de lo estrictamente necesario. La presidenta Teia recomienda una dosis de tonterías, una sonrisa y recordar que eres un poco desastre, pero MI desastre favorito. ¡Un poquito de por favor! ♡"
-};
+const plans = [
+  ["Cita de cine", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
+  ["Cita de cine1", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
+  ["Cita de cine2", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
+  ["Cita de cine3", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
+  ["Cita de cine4", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
+  ["Cita de cine5", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
+  ["Cita de cine6", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."],
+  ["Cita de cine7", "Elegimos una película que nos guste a los dos y la vemos juntos, aunque sea a distancia. Luego comentamos nuestras partes favoritas."]
+];
+
+const colors = [
+  "#D9CFC2", // Beige
+  "#FFB6C1", // Rosa pastel
+  "#E8CFC4", // Rosa beige
+  "#E6D5B8", // Crema
+  "#F2C6CB", // Rosa empolvado
+  "#DCCFC5", // Beige rosado
+  "#EBD8D0", // Melocotón suave
+  "#F4DDE1"  // Rosa muy suave
+];
 
 const misionesCompletadas = JSON.parse(localStorage.getItem("dt_misiones") || "[]");
 const capitulosAbiertos = JSON.parse(localStorage.getItem("dt_capitulos") || "[]");
@@ -162,10 +181,6 @@ function mostrarMensaje() {
   document.getElementById("messageCount").textContent = `Mensajito ${index + 1} de ${mensajes.length} · Siempre puedes volver a pedir otro.`;
 }
 document.getElementById("messageButton").addEventListener("click", mostrarMensaje);
-
-document.querySelectorAll("[data-letter]").forEach(btn => btn.addEventListener("click", () => {
-  const out = document.getElementById("letterOutput"); out.hidden = false; out.textContent = cartas[btn.dataset.letter]; out.scrollIntoView({behavior:"smooth",block:"center"});
-}));
 
 function renderMisiones() {
   const elapsed = diasDesdeSalida();
@@ -214,27 +229,6 @@ const capituloContenido = [
 ];
 renderMisiones(); renderCapitulos();
 
-// Test sencillo
-const preguntas = [
-  {q:"¿Cuál es mi apodo favorito para ti?",a:["Mi cuchicú","Señor vecino","Capitán"],correct:0},
-  {q:"¿Qué serie merece una mención honorífica en nuestra relación?",a:["Friends","Aquí no hay quien viva","The Office"],correct:1},
-  {q:"¿Cuál es mi plan favorito?",a:["Cualquier plan contigo","Hacer papeleo","Ordenar calcetines"],correct:0}
-];
-let preguntaActual = 0, puntos = 0;
-document.getElementById("quizButton").addEventListener("click", () => { preguntaActual=0; puntos=0; mostrarPregunta(); });
-function mostrarPregunta() {
-  const area = document.getElementById("quizArea");
-  if (preguntaActual >= preguntas.length) { area.innerHTML = `<p><strong>Resultado: ${puntos}/${preguntas.length}</strong><br>${puntos===3 ? "Presidente vitalicio de la comunidad. ¡Qué fuerte!" : "Tendremos que repasar el reglamento de la comunidad… ¡Un poquito de por favor!"}</p>`; return; }
-  const q = preguntas[preguntaActual];
-  area.innerHTML = `<p><strong>${preguntaActual+1}/${preguntas.length}.</strong> ${q.q}</p>` + q.a.map((a,i)=>`<button data-answer="${i}">${a}</button>`).join("");
-  area.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(Number(b.dataset.answer)===q.correct)puntos++;preguntaActual++;mostrarPregunta();}));
-}
-
-// Votación local del navegador/dispositivo.
-const voteSaved = localStorage.getItem("dt_vote");
-if (voteSaved) { document.getElementById("pollResult").textContent = `Tu voto: ${voteSaved} ♡`; document.querySelectorAll("[data-vote]").forEach(b=>{if(b.dataset.vote===voteSaved)b.classList.add("selected");}); }
-document.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("dt_vote",b.dataset.vote);document.getElementById("pollResult").textContent=`Voto guardado: ${b.dataset.vote} ♡`;document.querySelectorAll("[data-vote]").forEach(x=>x.classList.toggle("selected",x===b));}));
-
 // Menú móvil y modal
 document.getElementById("menuButton").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
@@ -244,126 +238,114 @@ document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="
 
 // Si abre la web antes del 13/01/2027, los contenidos programados permanecen bloqueados.
 
+// Declare and initialize the spinning variable
+let spinning = false;
 
-(() => {
-  const canvas = document.getElementById("dateWheel");
-  const button = document.getElementById("spinButton");
-  const result = document.getElementById("wheelResult");
+// Select the button element
+const button = document.querySelector("#spinButton"); // Replace "#spinButton" with the correct selector for your button
 
-  if (!canvas || !button || !result) return;
+// Attach the spinTheWheel function to the button click event
+button.addEventListener("click", spinTheWheel);
 
+
+function drawWheel() {
+  const canvas = document.getElementById("wheelCanvas");
   const ctx = canvas.getContext("2d");
-  const plans = [
-    ["Movie night", "Elegimos una película y la vemos a la vez."],
-    ["Cook with me", "Preparamos la misma receta por videollamada."],
-    ["Questions date", "Una cita llena de preguntas para conocernos aún más."],
-    ["Game night", "Jugamos juntos a algo y el perdedor tiene un castigo."],
-    ["Memory lane", "Recordamos nuestras mejores aventuras y fotos."],
-    ["Virtual dinner", "Cenamos juntos, cada uno desde su país."],
-    ["Playlist date", "Creamos una playlist con canciones que nos recuerden al otro."],
-    ["ANHQV night", "Un capítulo de Aquí no hay quien viva y muchos comentarios."],
-    ["Dream together", "Planeamos nuestro próximo viaje juntos."],
-    ["Surprise date", "Cada uno prepara una sorpresa para el otro."]
-  ];
 
-  const colors = [
-    "#d9c6b5", "#b8a18e", "#e7d9ca", "#c5b4a4",
-    "#a9917e", "#e0d0c0", "#cbb9a8", "#ad9987",
-    "#e8dccc", "#c1aa97"
-  ];
+  const numSlices = plans.length;
+  const sliceAngle = (2 * Math.PI) / numSlices;
+  const center = canvas.width / 2;
+  const radius = center;
 
-  const center = 250;
-  const radius = 235;
-  const slice = Math.PI * 2 / plans.length;
-  let rotation = 0;
-  let spinning = false;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  function drawWheel() {
-    ctx.clearRect(0, 0, 500, 500);
+  ctx.save();
 
-    plans.forEach((plan, i) => {
-      const start = rotation + i * slice - Math.PI / 2;
-      const end = start + slice;
+  // Centrar y girar la ruleta
+  ctx.translate(center, center);
+  ctx.rotate(rotation);
 
+  for (let i = 0; i < numSlices; i++) {
+      const startAngle = i * sliceAngle;
+      const endAngle = startAngle + sliceAngle;
+
+      // Colores
+      ctx.fillStyle = colors[i % colors.length];
+
+      // Dibujar segmento
       ctx.beginPath();
-      ctx.moveTo(center, center);
-      ctx.arc(center, center, radius, start, end);
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, startAngle, endAngle);
       ctx.closePath();
-      ctx.fillStyle = colors[i];
       ctx.fill();
-      ctx.strokeStyle = "#f5f0e9";
-      ctx.lineWidth = 3;
-      ctx.stroke();
+
+      // Dibujar texto
+      ctx.fillStyle = "#000";
+      ctx.font = "16px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
 
       ctx.save();
-      ctx.translate(center, center);
-      ctx.rotate(start + slice / 2);
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#51463c";
-      ctx.font = "13px Arial";
-      ctx.fillText(plan[0], radius - 18, 5);
+      ctx.rotate(startAngle + sliceAngle / 2);
+      ctx.fillText(plans[i][0], radius * 0.65, 0);
       ctx.restore();
-    });
-
-    ctx.beginPath();
-    ctx.arc(center, center, 24, 0, Math.PI * 2);
-    ctx.fillStyle = "#766454";
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.font = "19px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("♡", center, center);
   }
 
+  ctx.restore();
+}
+
+// Call drawWheel when the page loads
+document.addEventListener("DOMContentLoaded", () => {
   drawWheel();
+});
 
-  button.addEventListener("click", () => {
-    if (spinning) return;
 
-    spinning = true;
-    button.disabled = true;
-    button.textContent = "SPINNING...";
+function spinTheWheel() {
+  if (spinning) return;
 
-    const winner = Math.floor(Math.random() * plans.length);
-    const extraTurns = 6 + Math.random() * 3;
-    const targetRotation =
+  spinning = true;
+  button.disabled = true;
+  button.textContent = "SPINNING...";
+
+  const winner = Math.floor(Math.random() * plans.length);
+  const extraTurns = 6 + Math.random() * 3; // Add extra turns for spinning effect
+  const slice = Math.PI * 2 / plans.length; // Calculate the angle of each slice
+  const targetRotation =
       Math.PI * 2 * extraTurns +
       (Math.PI * 2 - (winner + 0.5) * slice);
 
-    const startRotation = rotation;
-    const finalRotation = startRotation + targetRotation;
-    const duration = 4500;
-    const startTime = performance.now();
+  const startRotation = rotation || 0;
+  const finalRotation = startRotation + targetRotation;
+  const duration = 4500;
+  const startTime = performance.now();
 
-    function animate(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 4);
+  function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1); // Progress between 0 and 1
+      const ease = 1 - Math.pow(1 - progress, 4); // Ease-out effect
 
-      rotation = startRotation +
-        (finalRotation - startRotation) * ease;
-
-      drawWheel();
+      rotation = startRotation + (finalRotation - startRotation) * ease; // Update rotation
+      drawWheel(); // Redraw the wheel with the updated rotation
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+          requestAnimationFrame(animate); // Continue the animation
       } else {
-        rotation = finalRotation % (Math.PI * 2);
-        drawWheel();
+          rotation = finalRotation % (Math.PI * 2); // Normalize the rotation
+          drawWheel(); // Final draw to ensure the wheel stops at the correct position
 
-        result.innerHTML = `
-          <span>OUR NEXT DATE ♡</span>
-          <h3>${plans[winner][0]}</h3>
-          <p>${plans[winner][1]}</p>
-          <p><strong>La distancia no nos quita las citas, mi cuchicú.</strong></p>
-        `;
+          // Display the result
+          result.innerHTML = `
+              <span>OUR NEXT DATE ♡</span>
+              <h3>${plans[winner][0]}</h3>
+              <p>${plans[winner][1]}</p>
+              <p><strong>La distancia no nos quita las citas, mi cuchicú.</strong></p>
+          `;
 
-        spinning = false;
-        button.disabled = false;
-        button.textContent = "SPIN AGAIN ♡";
+          spinning = false;
+          button.disabled = false;
+          button.textContent = "SPIN AGAIN ♡";
       }
-    }
+  }
 
-    requestAnimationFrame(animate);
-  });
-})();
+  requestAnimationFrame(animate);
+}
+
