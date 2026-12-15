@@ -604,6 +604,7 @@ document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="
 
 // Declare and initialize the spinning variable
 let spinning = false;
+let hasSpun = false;
 
 // Select the button element
 const button = document.querySelector("#spinButton"); // Replace "#spinButton" with the correct selector for your button
@@ -665,20 +666,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 function spinTheWheel() {
-  if (spinning) return;
+  if (spinning || hasSpun) return;
 
   spinning = true;
+  hasSpun = true;
   button.disabled = true;
   button.textContent = "GIRANDO...";
 
   const winner = Math.floor(Math.random() * plans.length);
-  const extraTurns = 6 + Math.random() * 3; // Add extra turns for spinning effect
+  const extraTurns = 6 + Math.floor(Math.random() * 3); // Add extra turns for spinning effect
   const slice = Math.PI * 2 / plans.length; // Calculate the angle of each slice
-  const targetRotation =
-      Math.PI * 2 * extraTurns +
-      (Math.PI * 2 - (winner + 0.5) * slice);
 
   const startRotation = rotation || 0;
+  const pointerAngle = Math.PI * 3 / 2;
+  const winnerAngle =
+      (pointerAngle - (winner + 0.5) * slice + Math.PI * 2) %
+      (Math.PI * 2);
+  const targetRotation = Math.PI * 2 * extraTurns + winnerAngle;
   const finalRotation = startRotation + targetRotation;
   const duration = 4500;
   const startTime = performance.now();
@@ -705,8 +709,8 @@ function spinTheWheel() {
           `;
 
           spinning = false;
-          button.disabled = false;
-          button.textContent = "VUELVE A GIRAR ♡";
+          button.disabled = true;
+          button.textContent = "YA HAS GIRADO ♡";
       }
   }
 
