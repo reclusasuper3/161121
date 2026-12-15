@@ -1,6 +1,6 @@
 // D + T — todo el contenido queda preparado antes del viaje.
 // Fecha de salida: 13 enero 2027. Reencuentro estimado: 13 septiembre 2027.
-const FECHA_SALIDA = "2027-01-13";
+const FECHA_SALIDA = "2026-01-13";
 const FECHA_REGRESO = "2027-05-01";
 const MS_DIA = 24 * 60 * 60 * 1000;
 
@@ -186,7 +186,7 @@ const misiones = [
 ];
 
 // todo check q quiero hacer aqui
-const capitulos = [
+/* const capitulos = [
   ["El comienzo", "Una carta para empezar esta aventura con un abrazo enorme.", 0],
   ["Nuestro museo", "Un pequeño paseo por recuerdos que me hacen sonreír.", 31],
   ["Cosas que te diría", "Palabras que quizá no te digo cada día, pero que siento siempre.", 59],
@@ -195,7 +195,7 @@ const capitulos = [
   ["Nuestro futuro", "Planes, citas y pequeñas promesas para cuando vuelvas.", 151],
   ["Expediente Dani", "Un archivo confidencial con pruebas de que eres mi persona favorita.", 181],
   ["La vuelta a casa", "La última carta antes del abrazo que llevamos meses esperando.", 212]
-];
+]; */
 
 const plans = [
   ["Noche de preguntas", "Preparamos preguntas para hacernos mutuamente: algunas profundas, otras divertidas y otras un poquito comprometidas. ¡La idea es descubrir cosas nuevas del otro!"],
@@ -272,33 +272,325 @@ function renderMisiones() {
     container.appendChild(item);
   });
 }
+
+const capitulos = [
+  {
+    titulo: "El comienzo de esta aventura",
+    descripcion: "Todo empieza aquí ❤️",
+    dia: 0,
+    contenido: [
+      {
+        titulo: "Una pequeña introducción",
+        texto: "He creado este pequeño rincón para que, aunque estemos a miles de kilómetros, tengamos algo que compartir. Quiero que estos meses tengan recuerdos, sorpresas y momentos nuestros. Porque estar lejos no significa dejar de vivir cosas juntos."
+      },
+      {
+        titulo: "Nuestro punto de partida",
+        texto: "Una foto para recordar dónde empezó todo.",
+        imagen: "assets/fotos/capitulos/foto1.jpg"
+      }
+    ],
+    sorpresa: "Que si tuviera que volver a elegir, volvería a elegirte a ti."
+  },
+
+  {
+    titulo: "Nuestra pequeña historia",
+    descripcion: "Un montón de momentos que son nuestros.",
+    dia: 31,
+    contenido: [
+      {
+        titulo: "¿Te acuerdas de...?",
+        texto: "Hay momentos que quizás parecen pequeños, pero que para mí significan muchísimo. Desde nuestros primeros planes hasta las tonterías que solo nosotros entendemos."
+      },
+      {
+        titulo: "Un recuerdo especial",
+        texto: "Este día siempre me sacará una sonrisa.",
+        imagen: "imagenes/recuerdo1.jpg"
+      },
+      {
+        titulo: "Otro de nuestros momentos",
+        texto: "Ojalá pudiéramos repetirlo ahora mismo.",
+        imagen: "imagenes/recuerdo2.jpg"
+      }
+    ],
+    sorpresa: "Mi recuerdo favorito contigo es uno de esos que podría repetir mil veces."
+  },
+
+  {
+    titulo: "La banda sonora de nosotros",
+    descripcion: "Hay canciones que tienen nuestra historia.",
+    dia: 59,
+    contenido: [
+      {
+        titulo: "Nuestra música",
+        texto: "A veces escucho una canción y automáticamente me acuerdo de ti. He querido guardar algunas de ellas aquí porque también forman parte de nuestra historia."
+      },
+      {
+        titulo: "Nuestra canción",
+        texto: "Esta siempre me recordará a nosotros.",
+        enlace: "https://open.spotify.com/",
+        nombre: "Escuchar nuestra canción ♫"
+      },
+      {
+        titulo: "Una canción para ti",
+        texto: "Esta me hace pensar especialmente en ti.",
+        enlace: "https://open.spotify.com/",
+        nombre: "Escuchar otra canción ♫"
+      }
+    ],
+    sorpresa: "Dale al play y acuérdate de mí un poquito."
+  },
+
+  {
+    titulo: "Todo lo que nos queda por vivir",
+    descripcion: "Todavía nos quedan mil aventuras.",
+    dia: 90,
+    contenido: [
+      {
+        titulo: "Nuestra lista de deseos",
+        texto: "Hay muchísimas cosas que quiero hacer contigo. Algunas serán grandes aventuras y otras serán simplemente planes normales que, contigo, serán especiales."
+      },
+      {
+        titulo: "Cosas que tenemos pendientes",
+        items: [
+          "Hacer un viaje juntos sin mirar el reloj.",
+          "Ver una película abrazados en el sofá.",
+          "Probar un restaurante nuevo.",
+          "Hacer una escapada improvisada.",
+          "Ver un atardecer juntos.",
+          "Perdernos por una ciudad que no conocemos.",
+          "Tener un domingo entero sin hacer absolutamente nada."
+        ]
+      }
+    ],
+    sorpresa: "Todos estos planes tienen algo en común: quiero hacerlos contigo."
+  },
+
+  {
+    titulo: "Las cosas que me encantan de ti",
+    descripcion: "Por si alguna vez se te olvida.",
+    dia: 120,
+    contenido: [
+      {
+        titulo: "Podría hacer una lista infinita...",
+        texto: "He querido guardar algunas de las cosas que más me gustan de ti. Algunas son importantes y otras son pequeñas tonterías que seguramente ni siquiera sabes que me encantan."
+      },
+      {
+        titulo: "Algunas de mis razones",
+        items: [
+          "Tu manera de hacerme reír.",
+          "Cómo me miras.",
+          "Las tonterías que dices.",
+          "Lo bien que me haces sentir.",
+          "Tu forma de cuidarme.",
+          "Que puedo ser yo misma contigo.",
+          "Todas esas pequeñas manías que tienes."
+        ]
+      }
+    ],
+    sorpresa: "Y podría seguir... pero prefiero seguir descubriendo cosas que me encanten de ti durante muchísimo tiempo."
+  },
+
+  {
+    titulo: "Dos lugares, una historia",
+    descripcion: "Girona y Melbourne.",
+    dia: 151,
+    contenido: [
+      {
+        titulo: "A miles de kilómetros",
+        texto: "Ahora mismo nuestras vidas transcurren en lugares muy diferentes. Tenemos horarios distintos, rutinas distintas y ciudades distintas. Pero hay algo que no cambia: seguimos formando parte del día a día del otro."
+      },
+      {
+        titulo: "Lo que quiero enseñarte",
+        texto: "Quiero que algún día podamos recorrer todos esos lugares juntos y enseñarnos nuestros rincones favoritos."
+      },
+      {
+        titulo: "Nuestros dos mundos",
+        texto: "Girona ❤️ Melbourne. Dos ciudades, una historia."
+      }
+    ],
+    sorpresa: "La distancia tiene fecha de caducidad. Y mientras tanto, seguimos construyendo nuestra historia."
+  },
+
+  {
+    titulo: "Por si hoy me echas de menos",
+    descripcion: "Un poquito de mí, cuando lo necesites.",
+    dia: 181,
+    contenido: [
+      {
+        titulo: "Para cuando tengas un mal día",
+        texto: "Recuerda que no tienes que poder con todo siempre. Estoy aquí, incluso cuando no pueda darte un abrazo."
+      },
+      {
+        titulo: "Para cuando me eches de menos",
+        texto: "Yo también te echo de menos. Piensa en todo lo que nos espera cuando volvamos a estar juntos."
+      },
+      {
+        titulo: "Para cuando necesites reírte",
+        texto: "Piensa en alguna de nuestras tonterías. Seguro que hay alguna que todavía consigue hacerte reír."
+      }
+    ],
+    sorpresa: "Este mensaje viene acompañado de un abrazo enorme que tendrás que cobrar en persona."
+  },
+
+  {
+    titulo: "Nuestro futuro",
+    descripcion: "Todo lo que todavía está por venir.",
+    dia: 212,
+    contenido: [
+      {
+        titulo: "Dentro de un tiempo...",
+        texto: "Me gusta imaginar todas las cosas que todavía nos quedan por vivir. Los viajes, las rutinas, las aventuras, las comidas juntos y hasta los días aburridos."
+      },
+      {
+        titulo: "Una carta para nuestro futuro",
+        texto: "Espero que cuando leas esto podamos mirar atrás y sentirnos orgullosos de cómo hemos llevado todo este tiempo. Que nos demos cuenta de que la distancia fue solo una etapa más de nuestra historia."
+      }
+    ],
+    sorpresa: "Una pregunta para ti: ¿cómo te imaginas nuestra vida dentro de cinco años?"
+  },
+
+  {
+    titulo: "El final de la distancia",
+    descripcion: "El último capítulo de esta aventura. ❤️",
+    dia: 243,
+    contenido: [
+      {
+        titulo: "Lo hemos conseguido",
+        texto: "Han sido meses de videollamadas, mensajes, horarios complicados, ganas de abrazarnos y muchísima paciencia. Pero aquí estamos. Hemos llegado hasta el final de esta etapa."
+      },
+      {
+        titulo: "Todo lo que hemos vivido",
+        texto: "Quiero que recuerdes que, incluso estando lejos, hemos seguido compartiendo momentos, creando recuerdos y eligiéndonos cada día."
+      },
+      {
+        titulo: "Y ahora...",
+        texto: "Se acabaron las cuentas atrás. Ahora toca disfrutar de todo lo que llevamos tanto tiempo esperando."
+      }
+    ],
+    sorpresa: "Gracias por hacer que incluso la distancia haya merecido la pena. Te quiero. ❤️"
+  }
+];
+
+
 function renderCapitulos() {
   const elapsed = diasDesdeSalida();
-  const container = document.getElementById("chapterGrid"); container.innerHTML = "";
-  capitulos.forEach(([title, desc, day], i) => {
-    const unlocked = elapsed >= day;
-    const date = new Date(fechaLocal(FECHA_SALIDA).getTime() + day*MS_DIA);
-    const item = document.createElement("article"); item.className = `chapter ${unlocked ? "" : "locked"}`;
-    item.innerHTML = `<span class="lock">${unlocked ? "✉" : "🔒"}</span><div><p class="chapter-date">${unlocked ? "YA PUEDES ABRIR · " : "SE ABRE · "}${formatoFecha(date)}</p><h3>${unlocked ? title : `Sobre ${String(i+1).padStart(2,"0")}`}</h3><p>${unlocked ? desc : "Una sorpresa está esperando dentro."}</p></div>`;
-    if (unlocked) item.style.cursor = "pointer";
-    item.addEventListener("click", () => {
-      if (!unlocked) return;
-      const modal = document.getElementById("modal"); document.getElementById("modalContent").innerHTML = `<h3>${title}</h3><p>${desc}</p><p>${capituloContenido[i]}</p>`;
-      modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
-    });
+  const container = document.getElementById("chapterGrid");
+
+  container.innerHTML = "";
+
+  capitulos.forEach((capitulo, i) => {
+    const unlocked = elapsed >= capitulo.dia;
+
+    const date = new Date(
+      fechaLocal(FECHA_SALIDA).getTime() +
+      capitulo.dia * MS_DIA
+    );
+
+    const item = document.createElement("article");
+
+    item.className = `chapter ${unlocked ? "" : "locked"}`;
+
+    item.innerHTML = `
+      <span class="lock">${unlocked ? "✉" : "🔒"}</span>
+
+      <div>
+        <p class="chapter-date">
+          ${unlocked ? "YA PUEDES ABRIR · " : "SE ABRE · "}
+          ${formatoFecha(date)}
+        </p>
+
+        <h3>
+          ${unlocked ? capitulo.titulo : `Sobre ${String(i + 1).padStart(2, "0")}`}
+        </h3>
+
+        <p>
+          ${unlocked ? capitulo.descripcion : "Una sorpresa está esperando dentro."}
+        </p>
+      </div>
+    `;
+
+    if (unlocked) {
+      item.style.cursor = "pointer";
+
+      item.addEventListener("click", () => {
+        abrirCapitulo(i);
+      });
+    }
+
     container.appendChild(item);
   });
 }
-const capituloContenido = [
-  "Mi cuchicú: empieza una aventura nueva y quiero que la vivas con todas tus ganas. Esta web es un rinconcito nuestro para que, cuando quieras, puedas encontrarme un poquito más cerca. Te quiero. — Teia ♡",
-  "Este museo tiene una norma: aquí no se juzgan los peinados, las caras raras ni las fotos movidas. Todo es patrimonio histórico de D + T.",
-  "Te diría que te echo de menos, que estoy orgullosa de ti y que me encanta que estés viviendo algo tan grande. Y también te diría que vuelvas pronto a darme la lata.",
-  "Acta oficial: se reconoce a Dani y Teia como miembros fundadores de la comunidad más exclusiva. Cuota mensual: besos. Sanción por no dar abrazos: una junta extraordinaria.",
-  "Aunque estés al otro lado del mundo, seguimos mirando el mismo cielo. Esta postal es un recordatorio de que estoy contigo en cada aventura.",
-  "Tenemos pendiente una lista enorme de planes. No hace falta hacerlos todos el primer día… aunque tampoco pienso descartar esa posibilidad.",
-  "Tras una investigación exhaustiva, el expediente concluye que Dani es oficialmente la persona favorita de Teia. Caso cerrado.",
-  "Lo hemos conseguido, mi amor. Ahora toca cambiar los mensajes por abrazos, los kilómetros por paseos y la cuenta atrás por estar juntos. Ven aquí. ♡"
-];
+
+
+function abrirCapitulo(index) {
+  const capitulo = capitulos[index];
+
+  if (!capitulo || diasDesdeSalida() < capitulo.dia) return;
+
+  const modal = document.getElementById("modal");
+  const modalContent = document.getElementById("modalContent");
+
+  let html = `
+    <p class="eyebrow">CAPÍTULO ${String(index + 1).padStart(2, "0")}</p>
+    <h3>${capitulo.titulo}</h3>
+    <p><em>${capitulo.descripcion}</em></p>
+  `;
+
+  capitulo.contenido.forEach(bloque => {
+    html += `
+      <div class="chapter-content-block">
+        <h4>${bloque.titulo}</h4>
+        ${bloque.texto ? `<p>${bloque.texto}</p>` : ""}
+    `;
+
+    if (bloque.imagen) {
+      html += `
+        <img
+          src="${bloque.imagen}"
+          alt="${bloque.titulo}"
+          class="chapter-image"
+        >
+      `;
+    }
+
+    if (bloque.items) {
+      html += `<ul>`;
+
+      bloque.items.forEach(item => {
+        html += `<li>${item}</li>`;
+      });
+
+      html += `</ul>`;
+    }
+
+    if (bloque.enlace) {
+      html += `
+        <a
+          href="${bloque.enlace}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ♫ ${bloque.nombre}
+        </a>
+      `;
+    }
+
+    html += `</div>`;
+  });
+
+  html += `
+    <div class="chapter-surprise">
+      <p class="eyebrow">UNA PEQUEÑA SORPRESA ♡</p>
+      <p>${capitulo.sorpresa}</p>
+    </div>
+  `;
+
+  modalContent.innerHTML = html;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
 renderMisiones(); renderCapitulos();
 
 // Menú móvil y modal
