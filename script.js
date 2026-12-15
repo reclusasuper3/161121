@@ -185,18 +185,6 @@ const misiones = [
   ["Ya casi estamos", "Piensa en todo lo que hemos vivido estos meses y dime qué es lo que más orgulloso te hace sentir de nosotros.", 259]
 ];
 
-// todo check q quiero hacer aqui
-/* const capitulos = [
-  ["El comienzo", "Una carta para empezar esta aventura con un abrazo enorme.", 0],
-  ["Nuestro museo", "Un pequeño paseo por recuerdos que me hacen sonreír.", 31],
-  ["Cosas que te diría", "Palabras que quizá no te digo cada día, pero que siento siempre.", 59],
-  ["La comunidad de vecinos", "Un expediente muy serio sobre dos personas bastante poco serias.", 90],
-  ["A tantos kilómetros", "Una postal para recordarte que seguimos en el mismo equipo.", 120],
-  ["Nuestro futuro", "Planes, citas y pequeñas promesas para cuando vuelvas.", 151],
-  ["Expediente Dani", "Un archivo confidencial con pruebas de que eres mi persona favorita.", 181],
-  ["La vuelta a casa", "La última carta antes del abrazo que llevamos meses esperando.", 212]
-]; */
-
 const plans = [
   ["Noche de preguntas", "Preparamos preguntas para hacernos mutuamente: algunas profundas, otras divertidas y otras un poquito comprometidas. ¡La idea es descubrir cosas nuevas del otro!"],
 
@@ -226,7 +214,6 @@ const colors = [
   "#F4DDE1"  // Rosa muy suave
 ];
 
-const misionesCompletadas = JSON.parse(localStorage.getItem("dt_misiones") || "[]");
 const capitulosAbiertos = JSON.parse(localStorage.getItem("dt_capitulos") || "[]");
 
 function actualizarCuentaAtras() {
@@ -260,15 +247,9 @@ function renderMisiones() {
   container.innerHTML = "";
   misiones.forEach(([title, desc, day], i) => {
     const unlocked = elapsed >= day;
-    const done = misionesCompletadas.includes(i);
     const item = document.createElement("article");
     item.className = `mission ${unlocked ? "" : "locked"}`;
-    item.innerHTML = `<span class="mission-number">${String(i+1).padStart(2,"0")}</span><div><h3>${unlocked ? title : "Misión por desbloquear"}</h3><p>${unlocked ? desc : `Se desbloquea el ${formatoFecha(new Date(fechaLocal(FECHA_SALIDA).getTime() + day*MS_DIA))}`}</p></div><span class="mission-status">${!unlocked ? "🔒" : done ? "✓ HECHA" : "DISPONIBLE"}</span>`;
-    if (unlocked && !done) {
-      const button = document.createElement("button"); button.className = "text-button"; button.textContent = "Marcar como hecha ✓";
-      button.addEventListener("click", () => { misionesCompletadas.push(i); localStorage.setItem("dt_misiones", JSON.stringify(misionesCompletadas)); renderMisiones(); });
-      item.querySelector("div").appendChild(button);
-    }
+    item.innerHTML = `<span class="mission-number">${String(i+1).padStart(2,"0")}</span><div><h3>${unlocked ? title : "Misión por desbloquear"}</h3><p>${unlocked ? desc : `Se desbloquea el ${formatoFecha(new Date(fechaLocal(FECHA_SALIDA).getTime() + day*MS_DIA))}`}</p></div>`;
     container.appendChild(item);
   });
 }
@@ -470,7 +451,6 @@ const capitulos = [
     sorpresa: "Gracias por hacer que incluso la distancia haya merecido la pena. Te quiero. ❤️"
   }
 ];
-
 
 function renderCapitulos() {
   const elapsed = diasDesdeSalida();
