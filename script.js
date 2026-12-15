@@ -1,8 +1,10 @@
 // D + T — todo el contenido queda preparado antes del viaje.
 // Fecha de salida: 13 enero 2027. Reencuentro estimado: 13 septiembre 2027.
-const FECHA_SALIDA = "2027-01-13";
-const FECHA_REGRESO = "2027-09-13";
+const FECHA_SALIDA = "2026-01-13";
+const FECHA_REGRESO = "2027-05-01";
 const MS_DIA = 24 * 60 * 60 * 1000;
+
+let rotation = 0; // Global variable to track the current rotation of the wheel
 
 function fechaLocal(iso) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -104,22 +106,87 @@ const mensajes = [
   "No importa dónde estemos: siempre somos D + T."
 ];
 
+// todo check important dates
 const misiones = [
   ["La foto del día", "Haz una foto de algo que te haya gustado hoy. Guárdala para enseñármela cuando hablemos.", 0],
+
   ["Elige nuestra cita", "Piensa qué plan quieres que hagamos en cuanto volvamos a estar juntos.", 7],
-  ["Un recuerdo desbloqueado", "Busca una foto nuestra antigua y acuérdate de qué pasó ese día.", 14],
+
+  ["Un recuerdo desbloqueado", "Busca una foto nuestra antigua y acuérdate de qué pasó ese día. Cuéntame qué es lo que más recuerdas.", 14],
+
   ["Banda sonora", "Elige una canción que te recuerde a nosotros. Luego me cuentas por qué.", 21],
-  ["La pregunta importante", "¿Qué es lo primero que quieres hacer cuando nos abracemos?", 28],
+
+  ["La pregunta importante", "¿Qué es lo primero que quieres hacer cuando nos abracemos? Piensa en todos los detalles.", 28],
+
   ["Expediente Dani", "Describe nuestra relación como si fueras el presidente de la comunidad de Aquí no hay quien viva.", 35],
+
   ["Un plan australiano", "Haz algo nuevo esta semana. Quiero una historia que todavía no me hayas contado.", 42],
-  ["El top 5", "Haz mentalmente un top 5 de tus momentos favoritos conmigo.", 49],
+
+  ["El top 5", "Haz mentalmente un top 5 de tus momentos favoritos conmigo. A ver si coincidimos en alguno.", 49],
+
   ["Mensaje al futuro", "Piensa qué le dirías al Dani que estará leyendo esto el día antes de volver.", 56],
+
   ["Cuenta atrás emocional", "Elige qué comida, película o plan tiene que inaugurar nuestro reencuentro.", 63],
+
   ["La misión abrazo", "Guarda toda la energía para el abrazo más largo de la historia.", 70],
-  ["Último informe", "Prepara tu resumen de la aventura. Quiero todos los detalles, hasta los absurdos.", 77]
+
+  ["Último informe", "Prepara tu resumen de la aventura. Quiero todos los detalles, hasta los absurdos.", 77],
+
+  ["Mi pequeño cotilla", "Cuéntame tres cosas que te hayan pasado esta semana y que normalmente no me contarías.", 84],
+
+  ["Si estuviéramos juntos...", "Describe cómo sería un día perfecto conmigo si hoy pudiéramos estar en el mismo sitio.", 91],
+
+  ["El reto musical", "Mándame una canción que creas que todavía no conozco y que debería escuchar sí o sí.", 98],
+
+  ["Tres razones", "Dime tres pequeñas cosas que hago y que te encantan, aunque quizás nunca me las hayas dicho.", 105],
+
+  ["Turista por un día", "Enséñame mediante fotos o vídeos tres lugares de tu ciudad que te gustaría enseñarme en persona.", 112],
+
+  ["El recuerdo inesperado", "Cuéntame un momento nuestro que recuerdes mucho y que creas que yo ya he olvidado.", 119],
+
+  ["Cita sin hablar", "Envíame una foto, un vídeo o una canción que explique cómo te sientes hoy sin utilizar palabras.", 126],
+
+  ["El interrogatorio", "Hazme cinco preguntas que siempre hayas querido hacerme y que nunca se te hayan ocurrido.", 133],
+
+  ["Nuestra cápsula del tiempo", "Escribe un pequeño mensaje sobre cómo estamos ahora y guárdalo para leerlo cuando volvamos a estar juntos.", 140],
+
+  ["El ranking polémico", "Haz un ranking de nuestros cinco momentos más divertidos. ¡Y defiende tus elecciones!", 147],
+
+  ["Un detalle inesperado", "Prepara algo pequeño para sorprenderme esta semana. No hace falta que sea material, lo importante es el detalle.", 154],
+
+  ["Nuestro próximo viaje", "Elige un destino al que te gustaría que fuéramos juntos y prepara mentalmente nuestro viaje ideal.", 161],
+
+  ["La confesión", "Cuéntame algo bonito que hayas pensado sobre nosotros últimamente y que todavía no me hayas dicho.", 168],
+
+  ["El reto de los vídeos", "Graba tres vídeos cortitos durante tu semana enseñándome momentos de tu día a día.", 175],
+
+  ["¿Qué prefieres?", "Prepara diez preguntas de '¿qué prefieres?' para que juguemos juntos. Algunas fáciles y otras imposibles.", 182],
+
+  ["Nuestro museo", "Elige tres objetos que tengas cerca y que te recuerden a mí o a algún momento nuestro. Explícame su historia.", 189],
+
+  ["La cita ideal", "Organiza una cita a distancia para los dos. Esta vez te encargas tú de pensar todos los detalles.", 196],
+
+  ["Carta de amor", "Escríbeme unas líneas explicándome qué es lo que más te gusta de lo que estamos construyendo juntos.", 203],
+
+  ["El futuro nos espera", "Imagina cómo será nuestra vida dentro de un año. Cuéntame tres cosas que te gustaría que hubieran pasado.", 210],
+
+  ["El reto de la imitación", "Imita alguna frase, gesto o manía mía y grábate. Quiero comprobar lo bien que me conoces.", 217],
+
+  ["Una playlist para nosotros", "Crea una pequeña playlist con cinco canciones que representen nuestra historia y ponle un nombre especial.", 224],
+
+  ["Lo que he aprendido", "Dime tres cosas que hayas aprendido sobre ti o sobre nuestra relación durante este tiempo a distancia.", 231],
+
+  ["El vale especial", "Regálame un vale para hacer algo juntos cuando nos veamos. Puede ser cualquier cosa, pero tienes que cumplirlo.", 238],
+
+  ["La recta final", "Busca una foto nuestra que te haga sonreír automáticamente. Quiero saber por qué la has elegido.", 245],
+
+  ["Preparando el reencuentro", "Haz una lista de diez cosas que quieres hacer conmigo cuando por fin estemos juntos otra vez.", 252],
+
+  ["Ya casi estamos", "Piensa en todo lo que hemos vivido estos meses y dime qué es lo que más orgulloso te hace sentir de nosotros.", 259]
 ];
 
-const capitulos = [
+// todo check q quiero hacer aqui
+/* const capitulos = [
   ["El comienzo", "Una carta para empezar esta aventura con un abrazo enorme.", 0],
   ["Nuestro museo", "Un pequeño paseo por recuerdos que me hacen sonreír.", 31],
   ["Cosas que te diría", "Palabras que quizá no te digo cada día, pero que siento siempre.", 59],
@@ -128,12 +195,36 @@ const capitulos = [
   ["Nuestro futuro", "Planes, citas y pequeñas promesas para cuando vuelvas.", 151],
   ["Expediente Dani", "Un archivo confidencial con pruebas de que eres mi persona favorita.", 181],
   ["La vuelta a casa", "La última carta antes del abrazo que llevamos meses esperando.", 212]
+]; */
+
+const plans = [
+  ["Noche de preguntas", "Preparamos preguntas para hacernos mutuamente: algunas profundas, otras divertidas y otras un poquito comprometidas. ¡La idea es descubrir cosas nuevas del otro!"],
+
+  ["Cita de cocina", "Elegimos una receta y cocinamos lo mismo cada uno desde su casa. Aunque está claro quien lo hará mejor..."],
+
+  ["Noche de juegos", "Jugamos juntos a algún juego online. Escoge cuál!"],
+
+  ["Cita de recuerdos", "Elegimos fotos y vídeos de nuestros momentos juntos y los vemos mientras recordamos anécdotas, viajes y momentos especiales."],
+
+  ["Cita de cine", "Elegimos una película que nos guste a los dos y la vemos a la vez. A ver quién se ríe más o quién llora primero."],
+
+  ["Nuestra lista de sueños", "Creamos una lista compartida con todas las cosas que queremos hacer juntos: viajes, experiencias, restaurantes, aventuras y pequeños caprichos."],
+
+  ["Cita sorpresa", "Cada uno prepara una pequeña sorpresa para el otro: puede ser una carta, una playlist, un vídeo, un dibujo o cualquier detalle especial."],
+
+  ["Un día en tu vida", "Nos grabamos pequeños vídeos durante nuestro día y se los enviamos al otro. Así podemos compartir momentos cotidianos y sentirnos un poquito más cerca."]
 ];
 
-const cartas = {
-  hardDay: "Mi amor, si estás leyendo esto en un día difícil, para un segundo. Respira. No tienes que poder con todo ni tenerlo todo claro. Estoy orgullosa de ti, de lo valiente que eres y de todo lo que estás viviendo. Aunque no pueda abrazarte ahora mismo, estoy contigo. Te quiero muchísimo. — Teia ♡",
-  laugh: "COMUNICADO OFICIAL DE LA COMUNIDAD D + T: Se informa al señor Dani de que está terminantemente prohibido ponerse triste durante más de lo estrictamente necesario. La presidenta Teia recomienda una dosis de tonterías, una sonrisa y recordar que eres un poco desastre, pero MI desastre favorito. ¡Un poquito de por favor! ♡"
-};
+const colors = [
+  "#D9CFC2", // Beige
+  "#FFB6C1", // Rosa pastel
+  "#E8CFC4", // Rosa beige
+  "#E6D5B8", // Crema
+  "#F2C6CB", // Rosa empolvado
+  "#DCCFC5", // Beige rosado
+  "#EBD8D0", // Melocotón suave
+  "#F4DDE1"  // Rosa muy suave
+];
 
 const misionesCompletadas = JSON.parse(localStorage.getItem("dt_misiones") || "[]");
 const capitulosAbiertos = JSON.parse(localStorage.getItem("dt_capitulos") || "[]");
@@ -163,10 +254,6 @@ function mostrarMensaje() {
 }
 document.getElementById("messageButton").addEventListener("click", mostrarMensaje);
 
-document.querySelectorAll("[data-letter]").forEach(btn => btn.addEventListener("click", () => {
-  const out = document.getElementById("letterOutput"); out.hidden = false; out.textContent = cartas[btn.dataset.letter]; out.scrollIntoView({behavior:"smooth",block:"center"});
-}));
-
 function renderMisiones() {
   const elapsed = diasDesdeSalida();
   const container = document.getElementById("missionList");
@@ -185,55 +272,326 @@ function renderMisiones() {
     container.appendChild(item);
   });
 }
+
+const capitulos = [
+  {
+    titulo: "El comienzo de esta aventura",
+    descripcion: "Todo empieza aquí ❤️",
+    dia: 0,
+    contenido: [
+      {
+        titulo: "Una pequeña introducción",
+        texto: "He creado este pequeño rincón para que, aunque estemos a miles de kilómetros, tengamos algo que compartir. Quiero que estos meses tengan recuerdos, sorpresas y momentos nuestros. Porque estar lejos no significa dejar de vivir cosas juntos."
+      },
+      {
+        titulo: "Nuestro punto de partida",
+        texto: "Una foto para recordar dónde empezó todo.",
+        imagen: "assets/fotos/capitulos/foto1.jpg"
+      }
+    ],
+    sorpresa: "Que si tuviera que volver a elegir, volvería a elegirte a ti."
+  },
+
+  {
+    titulo: "Nuestra pequeña historia",
+    descripcion: "Un montón de momentos que son nuestros.",
+    dia: 31,
+    contenido: [
+      {
+        titulo: "¿Te acuerdas de...?",
+        texto: "Hay momentos que quizás parecen pequeños, pero que para mí significan muchísimo. Desde nuestros primeros planes hasta las tonterías que solo nosotros entendemos."
+      },
+      {
+        titulo: "Un recuerdo especial",
+        texto: "Este día siempre me sacará una sonrisa.",
+        imagen: "imagenes/recuerdo1.jpg"
+      },
+      {
+        titulo: "Otro de nuestros momentos",
+        texto: "Ojalá pudiéramos repetirlo ahora mismo.",
+        imagen: "imagenes/recuerdo2.jpg"
+      }
+    ],
+    sorpresa: "Mi recuerdo favorito contigo es uno de esos que podría repetir mil veces."
+  },
+
+  {
+    titulo: "La banda sonora de nosotros",
+    descripcion: "Hay canciones que tienen nuestra historia.",
+    dia: 59,
+    contenido: [
+      {
+        titulo: "Nuestra música",
+        texto: "A veces escucho una canción y automáticamente me acuerdo de ti. He querido guardar algunas de ellas aquí porque también forman parte de nuestra historia."
+      },
+      {
+        titulo: "Nuestra canción",
+        texto: "Esta siempre me recordará a nosotros.",
+        enlace: "https://open.spotify.com/",
+        nombre: "Escuchar nuestra canción ♫"
+      },
+      {
+        titulo: "Una canción para ti",
+        texto: "Esta me hace pensar especialmente en ti.",
+        enlace: "https://open.spotify.com/",
+        nombre: "Escuchar otra canción ♫"
+      }
+    ],
+    sorpresa: "Dale al play y acuérdate de mí un poquito."
+  },
+
+  {
+    titulo: "Todo lo que nos queda por vivir",
+    descripcion: "Todavía nos quedan mil aventuras.",
+    dia: 90,
+    contenido: [
+      {
+        titulo: "Nuestra lista de deseos",
+        texto: "Hay muchísimas cosas que quiero hacer contigo. Algunas serán grandes aventuras y otras serán simplemente planes normales que, contigo, serán especiales."
+      },
+      {
+        titulo: "Cosas que tenemos pendientes",
+        items: [
+          "Hacer un viaje juntos sin mirar el reloj.",
+          "Ver una película abrazados en el sofá.",
+          "Probar un restaurante nuevo.",
+          "Hacer una escapada improvisada.",
+          "Ver un atardecer juntos.",
+          "Perdernos por una ciudad que no conocemos.",
+          "Tener un domingo entero sin hacer absolutamente nada."
+        ]
+      }
+    ],
+    sorpresa: "Todos estos planes tienen algo en común: quiero hacerlos contigo."
+  },
+
+  {
+    titulo: "Las cosas que me encantan de ti",
+    descripcion: "Por si alguna vez se te olvida.",
+    dia: 120,
+    contenido: [
+      {
+        titulo: "Podría hacer una lista infinita...",
+        texto: "He querido guardar algunas de las cosas que más me gustan de ti. Algunas son importantes y otras son pequeñas tonterías que seguramente ni siquiera sabes que me encantan."
+      },
+      {
+        titulo: "Algunas de mis razones",
+        items: [
+          "Tu manera de hacerme reír.",
+          "Cómo me miras.",
+          "Las tonterías que dices.",
+          "Lo bien que me haces sentir.",
+          "Tu forma de cuidarme.",
+          "Que puedo ser yo misma contigo.",
+          "Todas esas pequeñas manías que tienes."
+        ]
+      }
+    ],
+    sorpresa: "Y podría seguir... pero prefiero seguir descubriendo cosas que me encanten de ti durante muchísimo tiempo."
+  },
+
+  {
+    titulo: "Dos lugares, una historia",
+    descripcion: "Girona y Melbourne.",
+    dia: 151,
+    contenido: [
+      {
+        titulo: "A miles de kilómetros",
+        texto: "Ahora mismo nuestras vidas transcurren en lugares muy diferentes. Tenemos horarios distintos, rutinas distintas y ciudades distintas. Pero hay algo que no cambia: seguimos formando parte del día a día del otro."
+      },
+      {
+        titulo: "Lo que quiero enseñarte",
+        texto: "Quiero que algún día podamos recorrer todos esos lugares juntos y enseñarnos nuestros rincones favoritos."
+      },
+      {
+        titulo: "Nuestros dos mundos",
+        texto: "Girona ❤️ Melbourne. Dos ciudades, una historia."
+      }
+    ],
+    sorpresa: "La distancia tiene fecha de caducidad. Y mientras tanto, seguimos construyendo nuestra historia."
+  },
+
+  {
+    titulo: "Por si hoy me echas de menos",
+    descripcion: "Un poquito de mí, cuando lo necesites.",
+    dia: 181,
+    contenido: [
+      {
+        titulo: "Para cuando tengas un mal día",
+        texto: "Recuerda que no tienes que poder con todo siempre. Estoy aquí, incluso cuando no pueda darte un abrazo."
+      },
+      {
+        titulo: "Para cuando me eches de menos",
+        texto: "Yo también te echo de menos. Piensa en todo lo que nos espera cuando volvamos a estar juntos."
+      },
+      {
+        titulo: "Para cuando necesites reírte",
+        texto: "Piensa en alguna de nuestras tonterías. Seguro que hay alguna que todavía consigue hacerte reír."
+      }
+    ],
+    sorpresa: "Este mensaje viene acompañado de un abrazo enorme que tendrás que cobrar en persona."
+  },
+
+  {
+    titulo: "Nuestro futuro",
+    descripcion: "Todo lo que todavía está por venir.",
+    dia: 212,
+    contenido: [
+      {
+        titulo: "Dentro de un tiempo...",
+        texto: "Me gusta imaginar todas las cosas que todavía nos quedan por vivir. Los viajes, las rutinas, las aventuras, las comidas juntos y hasta los días aburridos."
+      },
+      {
+        titulo: "Una carta para nuestro futuro",
+        texto: "Espero que cuando leas esto podamos mirar atrás y sentirnos orgullosos de cómo hemos llevado todo este tiempo. Que nos demos cuenta de que la distancia fue solo una etapa más de nuestra historia."
+      }
+    ],
+    sorpresa: "Una pregunta para ti: ¿cómo te imaginas nuestra vida dentro de cinco años?"
+  },
+
+  {
+    titulo: "El final de la distancia",
+    descripcion: "El último capítulo de esta aventura. ❤️",
+    dia: 243,
+    contenido: [
+      {
+        titulo: "Lo hemos conseguido",
+        texto: "Han sido meses de videollamadas, mensajes, horarios complicados, ganas de abrazarnos y muchísima paciencia. Pero aquí estamos. Hemos llegado hasta el final de esta etapa."
+      },
+      {
+        titulo: "Todo lo que hemos vivido",
+        texto: "Quiero que recuerdes que, incluso estando lejos, hemos seguido compartiendo momentos, creando recuerdos y eligiéndonos cada día."
+      },
+      {
+        titulo: "Y ahora...",
+        texto: "Se acabaron las cuentas atrás. Ahora toca disfrutar de todo lo que llevamos tanto tiempo esperando."
+      }
+    ],
+    sorpresa: "Gracias por hacer que incluso la distancia haya merecido la pena. Te quiero. ❤️"
+  }
+];
+
+
 function renderCapitulos() {
   const elapsed = diasDesdeSalida();
-  const container = document.getElementById("chapterGrid"); container.innerHTML = "";
-  capitulos.forEach(([title, desc, day], i) => {
-    const unlocked = elapsed >= day;
-    const date = new Date(fechaLocal(FECHA_SALIDA).getTime() + day*MS_DIA);
-    const item = document.createElement("article"); item.className = `chapter ${unlocked ? "" : "locked"}`;
-    item.innerHTML = `<span class="lock">${unlocked ? "✉" : "🔒"}</span><div><p class="chapter-date">${unlocked ? "YA PUEDES ABRIR · " : "SE ABRE · "}${formatoFecha(date)}</p><h3>${unlocked ? title : `Sobre ${String(i+1).padStart(2,"0")}`}</h3><p>${unlocked ? desc : "Una sorpresa está esperando dentro."}</p></div>`;
-    if (unlocked) item.style.cursor = "pointer";
-    item.addEventListener("click", () => {
-      if (!unlocked) return;
-      const modal = document.getElementById("modal"); document.getElementById("modalContent").innerHTML = `<h3>${title}</h3><p>${desc}</p><p>${capituloContenido[i]}</p>`;
-      modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
-    });
+  const container = document.getElementById("chapterGrid");
+
+  container.innerHTML = "";
+
+  capitulos.forEach((capitulo, i) => {
+    const unlocked = elapsed >= capitulo.dia;
+
+    const date = new Date(
+      fechaLocal(FECHA_SALIDA).getTime() +
+      capitulo.dia * MS_DIA
+    );
+
+    const item = document.createElement("article");
+
+    item.className = `chapter ${unlocked ? "" : "locked"}`;
+
+    item.innerHTML = `
+      <span class="lock">${unlocked ? "✉" : "🔒"}</span>
+
+      <div>
+        <p class="chapter-date">
+          ${unlocked ? "YA PUEDES ABRIR · " : "SE ABRE · "}
+          ${formatoFecha(date)}
+        </p>
+
+        <h3>
+          ${unlocked ? capitulo.titulo : `Sobre ${String(i + 1).padStart(2, "0")}`}
+        </h3>
+
+        <p>
+          ${unlocked ? capitulo.descripcion : "Una sorpresa está esperando dentro."}
+        </p>
+      </div>
+    `;
+
+    if (unlocked) {
+      item.style.cursor = "pointer";
+
+      item.addEventListener("click", () => {
+        abrirCapitulo(i);
+      });
+    }
+
     container.appendChild(item);
   });
 }
-const capituloContenido = [
-  "Mi cuchicú: empieza una aventura nueva y quiero que la vivas con todas tus ganas. Esta web es un rinconcito nuestro para que, cuando quieras, puedas encontrarme un poquito más cerca. Te quiero. — Teia ♡",
-  "Este museo tiene una norma: aquí no se juzgan los peinados, las caras raras ni las fotos movidas. Todo es patrimonio histórico de D + T.",
-  "Te diría que te echo de menos, que estoy orgullosa de ti y que me encanta que estés viviendo algo tan grande. Y también te diría que vuelvas pronto a darme la lata.",
-  "Acta oficial: se reconoce a Dani y Teia como miembros fundadores de la comunidad más exclusiva. Cuota mensual: besos. Sanción por no dar abrazos: una junta extraordinaria.",
-  "Aunque estés al otro lado del mundo, seguimos mirando el mismo cielo. Esta postal es un recordatorio de que estoy contigo en cada aventura.",
-  "Tenemos pendiente una lista enorme de planes. No hace falta hacerlos todos el primer día… aunque tampoco pienso descartar esa posibilidad.",
-  "Tras una investigación exhaustiva, el expediente concluye que Dani es oficialmente la persona favorita de Teia. Caso cerrado.",
-  "Lo hemos conseguido, mi amor. Ahora toca cambiar los mensajes por abrazos, los kilómetros por paseos y la cuenta atrás por estar juntos. Ven aquí. ♡"
-];
-renderMisiones(); renderCapitulos();
 
-// Test sencillo
-const preguntas = [
-  {q:"¿Cuál es mi apodo favorito para ti?",a:["Mi cuchicú","Señor vecino","Capitán"],correct:0},
-  {q:"¿Qué serie merece una mención honorífica en nuestra relación?",a:["Friends","Aquí no hay quien viva","The Office"],correct:1},
-  {q:"¿Cuál es mi plan favorito?",a:["Cualquier plan contigo","Hacer papeleo","Ordenar calcetines"],correct:0}
-];
-let preguntaActual = 0, puntos = 0;
-document.getElementById("quizButton").addEventListener("click", () => { preguntaActual=0; puntos=0; mostrarPregunta(); });
-function mostrarPregunta() {
-  const area = document.getElementById("quizArea");
-  if (preguntaActual >= preguntas.length) { area.innerHTML = `<p><strong>Resultado: ${puntos}/${preguntas.length}</strong><br>${puntos===3 ? "Presidente vitalicio de la comunidad. ¡Qué fuerte!" : "Tendremos que repasar el reglamento de la comunidad… ¡Un poquito de por favor!"}</p>`; return; }
-  const q = preguntas[preguntaActual];
-  area.innerHTML = `<p><strong>${preguntaActual+1}/${preguntas.length}.</strong> ${q.q}</p>` + q.a.map((a,i)=>`<button data-answer="${i}">${a}</button>`).join("");
-  area.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(Number(b.dataset.answer)===q.correct)puntos++;preguntaActual++;mostrarPregunta();}));
+
+function abrirCapitulo(index) {
+  const capitulo = capitulos[index];
+
+  if (!capitulo || diasDesdeSalida() < capitulo.dia) return;
+
+  const modal = document.getElementById("modal");
+  const modalContent = document.getElementById("modalContent");
+
+  let html = `
+    <p class="eyebrow">CAPÍTULO ${String(index + 1).padStart(2, "0")}</p>
+    <h3>${capitulo.titulo}</h3>
+    <p><em>${capitulo.descripcion}</em></p>
+  `;
+
+  capitulo.contenido.forEach(bloque => {
+    html += `
+      <div class="chapter-content-block">
+        <h4>${bloque.titulo}</h4>
+        ${bloque.texto ? `<p>${bloque.texto}</p>` : ""}
+    `;
+
+    if (bloque.imagen) {
+      html += `
+        <img
+          src="${bloque.imagen}"
+          alt="${bloque.titulo}"
+          class="chapter-image"
+        >
+      `;
+    }
+
+    if (bloque.items) {
+      html += `<ul>`;
+
+      bloque.items.forEach(item => {
+        html += `<li>${item}</li>`;
+      });
+
+      html += `</ul>`;
+    }
+
+    if (bloque.enlace) {
+      html += `
+        <a
+          href="${bloque.enlace}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ♫ ${bloque.nombre}
+        </a>
+      `;
+    }
+
+    html += `</div>`;
+  });
+
+  html += `
+    <div class="chapter-surprise">
+      <p class="eyebrow">UNA PEQUEÑA SORPRESA ♡</p>
+      <p>${capitulo.sorpresa}</p>
+    </div>
+  `;
+
+  modalContent.innerHTML = html;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
 }
 
-// Votación local del navegador/dispositivo.
-const voteSaved = localStorage.getItem("dt_vote");
-if (voteSaved) { document.getElementById("pollResult").textContent = `Tu voto: ${voteSaved} ♡`; document.querySelectorAll("[data-vote]").forEach(b=>{if(b.dataset.vote===voteSaved)b.classList.add("selected");}); }
-document.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("dt_vote",b.dataset.vote);document.getElementById("pollResult").textContent=`Voto guardado: ${b.dataset.vote} ♡`;document.querySelectorAll("[data-vote]").forEach(x=>x.classList.toggle("selected",x===b));}));
+renderMisiones(); renderCapitulos();
 
 // Menú móvil y modal
 document.getElementById("menuButton").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
@@ -244,126 +602,118 @@ document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="
 
 // Si abre la web antes del 13/01/2027, los contenidos programados permanecen bloqueados.
 
+// Declare and initialize the spinning variable
+let spinning = false;
+let hasSpun = false;
 
-(() => {
-  const canvas = document.getElementById("dateWheel");
-  const button = document.getElementById("spinButton");
-  const result = document.getElementById("wheelResult");
+// Select the button element
+const button = document.querySelector("#spinButton"); // Replace "#spinButton" with the correct selector for your button
 
-  if (!canvas || !button || !result) return;
+// Attach the spinTheWheel function to the button click event
+button.addEventListener("click", spinTheWheel);
 
+
+function drawWheel() {
+  const canvas = document.getElementById("wheelCanvas");
   const ctx = canvas.getContext("2d");
-  const plans = [
-    ["Movie night", "Elegimos una película y la vemos a la vez."],
-    ["Cook with me", "Preparamos la misma receta por videollamada."],
-    ["Questions date", "Una cita llena de preguntas para conocernos aún más."],
-    ["Game night", "Jugamos juntos a algo y el perdedor tiene un castigo."],
-    ["Memory lane", "Recordamos nuestras mejores aventuras y fotos."],
-    ["Virtual dinner", "Cenamos juntos, cada uno desde su país."],
-    ["Playlist date", "Creamos una playlist con canciones que nos recuerden al otro."],
-    ["ANHQV night", "Un capítulo de Aquí no hay quien viva y muchos comentarios."],
-    ["Dream together", "Planeamos nuestro próximo viaje juntos."],
-    ["Surprise date", "Cada uno prepara una sorpresa para el otro."]
-  ];
 
-  const colors = [
-    "#d9c6b5", "#b8a18e", "#e7d9ca", "#c5b4a4",
-    "#a9917e", "#e0d0c0", "#cbb9a8", "#ad9987",
-    "#e8dccc", "#c1aa97"
-  ];
+  const numSlices = plans.length;
+  const sliceAngle = (2 * Math.PI) / numSlices;
+  const center = canvas.width / 2;
+  const radius = center;
 
-  const center = 250;
-  const radius = 235;
-  const slice = Math.PI * 2 / plans.length;
-  let rotation = 0;
-  let spinning = false;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  function drawWheel() {
-    ctx.clearRect(0, 0, 500, 500);
+  ctx.save();
 
-    plans.forEach((plan, i) => {
-      const start = rotation + i * slice - Math.PI / 2;
-      const end = start + slice;
+  // Centrar y girar la ruleta
+  ctx.translate(center, center);
+  ctx.rotate(rotation);
 
+  for (let i = 0; i < numSlices; i++) {
+      const startAngle = i * sliceAngle;
+      const endAngle = startAngle + sliceAngle;
+
+      // Colores
+      ctx.fillStyle = colors[i % colors.length];
+
+      // Dibujar segmento
       ctx.beginPath();
-      ctx.moveTo(center, center);
-      ctx.arc(center, center, radius, start, end);
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, startAngle, endAngle);
       ctx.closePath();
-      ctx.fillStyle = colors[i];
       ctx.fill();
-      ctx.strokeStyle = "#f5f0e9";
-      ctx.lineWidth = 3;
-      ctx.stroke();
+
+      // Dibujar texto
+      ctx.fillStyle = "#000";
+      ctx.font = "16px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
 
       ctx.save();
-      ctx.translate(center, center);
-      ctx.rotate(start + slice / 2);
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#51463c";
-      ctx.font = "13px Arial";
-      ctx.fillText(plan[0], radius - 18, 5);
+      ctx.rotate(startAngle + sliceAngle / 2);
+      ctx.fillText(plans[i][0], radius * 0.65, 0);
       ctx.restore();
-    });
-
-    ctx.beginPath();
-    ctx.arc(center, center, 24, 0, Math.PI * 2);
-    ctx.fillStyle = "#766454";
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.font = "19px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("♡", center, center);
   }
 
+  ctx.restore();
+}
+
+// Call drawWheel when the page loads
+document.addEventListener("DOMContentLoaded", () => {
   drawWheel();
+});
 
-  button.addEventListener("click", () => {
-    if (spinning) return;
 
-    spinning = true;
-    button.disabled = true;
-    button.textContent = "SPINNING...";
+function spinTheWheel() {
+  if (spinning || hasSpun) return;
 
-    const winner = Math.floor(Math.random() * plans.length);
-    const extraTurns = 6 + Math.random() * 3;
-    const targetRotation =
-      Math.PI * 2 * extraTurns +
-      (Math.PI * 2 - (winner + 0.5) * slice);
+  spinning = true;
+  hasSpun = true;
+  button.disabled = true;
+  button.textContent = "GIRANDO...";
 
-    const startRotation = rotation;
-    const finalRotation = startRotation + targetRotation;
-    const duration = 4500;
-    const startTime = performance.now();
+  const winner = Math.floor(Math.random() * plans.length);
+  const extraTurns = 6 + Math.floor(Math.random() * 3); // Add extra turns for spinning effect
+  const slice = Math.PI * 2 / plans.length; // Calculate the angle of each slice
 
-    function animate(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 4);
+  const startRotation = rotation || 0;
+  const pointerAngle = Math.PI * 3 / 2;
+  const winnerAngle =
+      (pointerAngle - (winner + 0.5) * slice + Math.PI * 2) %
+      (Math.PI * 2);
+  const targetRotation = Math.PI * 2 * extraTurns + winnerAngle;
+  const finalRotation = startRotation + targetRotation;
+  const duration = 4500;
+  const startTime = performance.now();
 
-      rotation = startRotation +
-        (finalRotation - startRotation) * ease;
+  function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1); // Progress between 0 and 1
+      const ease = 1 - Math.pow(1 - progress, 4); // Ease-out effect
 
-      drawWheel();
+      rotation = startRotation + (finalRotation - startRotation) * ease; // Update rotation
+      drawWheel(); // Redraw the wheel with the updated rotation
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+          requestAnimationFrame(animate); // Continue the animation
       } else {
-        rotation = finalRotation % (Math.PI * 2);
-        drawWheel();
+          rotation = finalRotation % (Math.PI * 2); // Normalize the rotation
+          drawWheel(); // Final draw to ensure the wheel stops at the correct position
 
-        result.innerHTML = `
-          <span>OUR NEXT DATE ♡</span>
-          <h3>${plans[winner][0]}</h3>
-          <p>${plans[winner][1]}</p>
-          <p><strong>La distancia no nos quita las citas, mi cuchicú.</strong></p>
-        `;
+          // Display the result
+          result.innerHTML = `
+              <span>NUESTRA PRÓXIMA CITA ♡</span>
+              <h3>${plans[winner][0]}</h3>
+              <p>${plans[winner][1]}</p>
+              <p><strong>La distancia no nos quita las citas, mi cuchicú.</strong></p>
+          `;
 
-        spinning = false;
-        button.disabled = false;
-        button.textContent = "SPIN AGAIN ♡";
+          spinning = false;
+          button.disabled = true;
+          button.textContent = "YA HAS GIRADO ♡";
       }
-    }
+  }
 
-    requestAnimationFrame(animate);
-  });
-})();
+  requestAnimationFrame(animate);
+}
+
