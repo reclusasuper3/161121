@@ -669,7 +669,7 @@ function spinTheWheel() {
 
   spinning = true;
   button.disabled = true;
-  button.textContent = "SPINNING...";
+  button.textContent = "GIRANDO...";
 
   const winner = Math.floor(Math.random() * plans.length);
   const extraTurns = 6 + Math.random() * 3; // Add extra turns for spinning effect
@@ -698,7 +698,7 @@ function spinTheWheel() {
 
           // Display the result
           result.innerHTML = `
-              <span>OUR NEXT DATE ♡</span>
+              <span>NUESTRA PRÓXIMA CITA ♡</span>
               <h3>${plans[winner][0]}</h3>
               <p>${plans[winner][1]}</p>
               <p><strong>La distancia no nos quita las citas, mi cuchicú.</strong></p>
@@ -706,7 +706,7 @@ function spinTheWheel() {
 
           spinning = false;
           button.disabled = false;
-          button.textContent = "SPIN AGAIN ♡";
+          button.textContent = "VUELVE A GIRAR ♡";
       }
   }
 
