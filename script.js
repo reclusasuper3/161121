@@ -106,22 +106,24 @@ const mensajes = [
   "No importa dónde estemos: siempre somos D + T."
 ];
 
+const DIAS_POR_MISION = 7;
+
 const misiones = [ 
   ["La foto que me falta", "Busca una foto nuestra que tengas guardada y que no hayamos mirado en mucho tiempo. Cuéntame qué recuerdas de ese momento.", 0],
 
-  ["Un paseo por nosotros", "Sal a dar un paseo por algún sitio que te guste y mándame fotos de lo que vayas viendo. Quiero sentir que estoy paseando contigo.", 0],
+  ["Un paseo por nosotros", "Sal a dar un paseo por algún sitio que te guste y mándame fotos de lo que vayas viendo. Quiero sentir que estoy paseando contigo.", 1],
 
-  ["Expediente Dani", "Describe nuestra relación como si fueras el presidente de la comunidad de Aquí no hay quien viva. Necesito un informe serio y profesional.", 0],
+  ["Expediente Dani", "Describe nuestra relación como si fueras el presidente de la comunidad de Aquí no hay quien viva. Necesito un informe serio y profesional.", 2],
 
-  ["El reportero de España", "Cuéntame tres cosas que hayan pasado hoy en tu día. Quiero el resumen completo, incluso los detalles más insignificantes.", 0],
+  ["El reportero de España", "Cuéntame tres cosas que hayan pasado hoy en tu día. Quiero el resumen completo, incluso los detalles más insignificantes.", 3],
 
-  ["El restaurante pendiente", "Elige un restaurante al que quieras llevarme cuando vuelva. Investiga qué pediríamos y por qué tenemos que ir sí o sí.", 0],
+  ["El restaurante pendiente", "Elige un restaurante al que quieras llevarme cuando vuelva. Sea cuando sea, celebraremos tu cumple, así que escoge bien. Muchas felicidades mi amor ❤️.", 4],
 
-  ["Un día conmigo", "Descríbeme cómo sería tu día ideal si yo estuviera ahora mismo contigo. Desde que nos despertamos hasta que nos dormimos.", 0],
+  ["Un día conmigo", "Descríbeme cómo sería tu día ideal si yo estuviera ahora mismo contigo. Desde que nos despertamos hasta que nos dormimos.", 5],
 
-  ["El detective", "Encuentra algo por casa que te recuerde a mí y mándame una foto. Quiero saber qué historia hay detrás.", 0],
+  ["El detective", "Encuentra algo por casa que te recuerde a mí y mándame una foto. Quiero saber qué historia hay detrás.", 6],
 
-  ["Banda sonora", "Elige una canción que te recuerde a nosotros últimamente. Luego me cuentas por qué la has elegido.", 0],
+  ["Banda sonora", "Elige una canción que te recuerde a nosotros últimamente. Luego me cuentas por qué la has elegido.", 700],
 
   ["El reto de la imitación", "Imita alguna frase, gesto o manía mía y grábate. Quiero comprobar si todavía te acuerdas de cómo soy.", 0],
 
@@ -184,7 +186,7 @@ const misiones = [
   ["El último informe", "Haz un resumen de todo lo que has vivido mientras he estado fuera. Quiero anécdotas, cotilleos, momentos buenos y malos y absolutamente todo.", 0],
 
   ["Cuenta atrás", "Haz una lista de diez cosas que quieres hacer conmigo cuando vuelva. Elige cuál será la primera y justifica tu decisión.", 0]
-];
+].map((mission, i) => [mission[0], mission[1], i * DIAS_POR_MISION]);
 
 const plans = [
   ["Noche de preguntas", "Preparamos preguntas para hacernos mutuamente: algunas profundas, otras divertidas y otras un poquito comprometidas. ¡La idea es descubrir cosas nuevas del otro!"],
