@@ -1,6 +1,6 @@
 // D + T — todo el contenido queda preparado antes del viaje.
 // Fecha de salida: 13 enero 2027. Reencuentro estimado: 13 septiembre 2027.
-const FECHA_SALIDA = "2026-01-13";
+const FECHA_SALIDA = "2027-01-13";
 const FECHA_REGRESO = "2027-05-01";
 const MS_DIA = 24 * 60 * 60 * 1000;
 
