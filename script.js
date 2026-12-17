@@ -2,6 +2,7 @@
 // Fecha de salida: 13 enero 2027. Reencuentro estimado: 13 septiembre 2027.
 const FECHA_SALIDA = "2027-01-13";
 const FECHA_REGRESO = "2027-05-01";
+const FECHA_NOTIFICACION = "2027-01-10";
 const MS_DIA = 24 * 60 * 60 * 1000;
 
 let rotation = 0; // Global variable to track the current rotation of the wheel
@@ -20,6 +21,34 @@ function diasDesdeSalida() {
 function formatoFecha(date) {
   return date.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 }
+
+function mostrarNotificacionDeFecha() {
+  const notification = document.getElementById("februaryNotification");
+  if (!notification) return;
+
+  const today = hoyLocal();
+  notification.hidden = today.getTime() !== fechaLocal(FECHA_NOTIFICACION).getTime();
+}
+
+mostrarNotificacionDeFecha();
+
+document.getElementById("februaryNotification").addEventListener("click", () => {
+  const modal = document.getElementById("modal");
+  const modalContent = document.getElementById("modalContent");
+
+  modalContent.innerHTML = `
+    <p class="eyebrow">10 DE FEBRERO · SOLO PARA TI ♡</p>
+    <h3>Muchas felicidades al amor de mi vida.</h3>
+    <p>Bueno mi amor, hoy es tu día, y a pesar de la distancia, quiero darte un regalito muyyyyy especial.</p>
+    <p>Pero no te lo pondré tan fácil... Para encontrar tu regalo debes ir a mi casa y entrar a mi habitación.</p>
+    <b><p>Cuando llegues, piensa en Pablo Alborán y la primera pista encontrarás!!!</p></b>
+    <p>Suerteeee</p>
+    <p><em>P.D.: No pierdas la pista, que sólo puedes verla hoy!</em></p>
+  `;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+});
 
 // 80 mensajes preparados de antemano. El botón elige uno al azar y evita repetir
 // el último que ha aparecido en este mismo navegador.
