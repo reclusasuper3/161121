@@ -230,6 +230,43 @@ function actualizarCuentaAtras() {
 }
 actualizarCuentaAtras(); setInterval(actualizarCuentaAtras, 1000);
 
+function actualizarRelojes() {
+  const ahora = new Date();
+  const zonas = [
+    ["spainTime", "spainDate", "Europe/Madrid", "es-ES"],
+    ["melbourneTime", "melbourneDate", "Australia/Melbourne", "es-AU"]
+  ];
+
+  zonas.forEach(([timeId, dateId, zone, locale]) => {
+    const hora = ahora.toLocaleTimeString(locale, {
+      timeZone: zone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    });
+    const fecha = ahora.toLocaleDateString(locale, {
+      timeZone: zone,
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+    const timeElement = document.getElementById(timeId);
+    const dateElement = document.getElementById(dateId);
+    if (timeElement) {
+      timeElement.textContent = hora;
+      timeElement.dateTime = ahora.toISOString();
+    }
+    if (dateElement) dateElement.textContent = fecha;
+  });
+
+  const diferencia = document.getElementById("timezoneDifference");
+  if (diferencia) {
+    diferencia.textContent = "Cada reloj muestra la hora local actual. La diferencia cambia con el horario de verano.";
+  }
+}
+actualizarRelojes();
+setInterval(actualizarRelojes, 1000);
+
 let ultimoMensaje = Number(localStorage.getItem("dt_ultimo_mensaje") || -1);
 function mostrarMensaje() {
   let index = Math.floor(Math.random() * mensajes.length);
