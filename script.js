@@ -3,6 +3,7 @@
 const FECHA_SALIDA = "2027-01-13";
 const FECHA_REGRESO = "2027-05-01";
 const FECHA_NOTIFICACION = "2027-02-10";
+const FECHA_INICIO_RELACION = "2021-11-16";
 const MS_DIA = 24 * 60 * 60 * 1000;
 
 let rotation = 0; // Global variable to track the current rotation of the wheel
@@ -21,6 +22,22 @@ function diasDesdeSalida() {
 function formatoFecha(date) {
   return date.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 }
+
+function diasRelacion() {
+  const ahora = new Date();
+  const hoyUTC = Date.UTC(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+  const [y, m, d] = FECHA_INICIO_RELACION.split("-").map(Number);
+  const inicioUTC = Date.UTC(y, m - 1, d);
+  // Sumar uno hace que el día en que empezamos también sea el día 1.
+  return Math.max(1, Math.floor((hoyUTC - inicioUTC) / MS_DIA) + 1);
+}
+
+function actualizarDiasRelacion() {
+  const contador = document.getElementById("relationshipDays");
+  if (contador) contador.textContent = String(diasRelacion()).toLocaleString("es-ES");
+}
+actualizarDiasRelacion();
+setInterval(actualizarDiasRelacion, 60 * 1000);
 
 function mostrarNotificacionDeFecha() {
   const notification = document.getElementById("februaryNotification");
