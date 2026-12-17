@@ -414,26 +414,26 @@ const capitulos = [
     sorpresa: "Y podría seguir... pero prefiero seguir descubriendo cosas que me encanten de ti durante muchísimo tiempo."
   },
 
-  {
-    titulo: "Dos lugares, una historia",
-    descripcion: "Girona y Australia.",
-    dia: 151,
-    contenido: [
-      {
-        titulo: "A miles de kilómetros",
-        texto: "Ahora mismo nuestras vidas transcurren en lugares muy diferentes. Tenemos horarios distintos, rutinas distintas y ciudades distintas. Pero hay algo que no cambia: seguimos formando parte del día a día del otro."
-      },
-      {
-        titulo: "Lo que quiero enseñarte",
-        texto: "Quiero que algún día podamos recorrer todos esos lugares juntos y enseñarnos nuestros rincones favoritos."
-      },
-      {
-        titulo: "Nuestros dos mundos",
-        texto: "Girona ❤️ Melbourne. Dos ciudades, una historia."
-      }
-    ],
-    sorpresa: "La distancia tiene fecha de caducidad. Y mientras tanto, seguimos construyendo nuestra historia."
-  },
+ {
+  titulo: "Pequeñas cosas que me recuerdan a ti",
+  descripcion: "Estás en todas partes, aunque no estés aquí. ❤️",
+  dia: 151,
+  contenido: [
+    {
+      titulo: "Me acuerdo de ti cuando...",
+      texto: "Cuando escucho una canción que te gustaría, cuando veo algo que sé que te haría gracia, cuando pasa alguna tontería que necesito contarte o cuando veo una pareja haciendo algún plan que me gustaría hacer contigo. Al final, estás presente en casi todos los momentos de mi día. Te amo."
+    },
+    {
+      titulo: "Las pequeñas cosas",
+      texto: "Echo de menos cosas que quizás parecen insignificantes: tus abrazos, tus bromas malas, dormir juntos, hacer cualquier plan improvisado, molestarte un poquito y simplemente tenerte cerca."
+    },
+    {
+      titulo: "Una cosa que quiero que sepas",
+      texto: "Aunque ahora no podamos compartir todas esas pequeñas cosas en persona, sigo encontrando mil maneras de sentirte cerca. Y tengo muchísimas ganas de volver a compartirlas contigo."
+    }
+  ],
+  sorpresa: "Ojalá pudiera aparecer ahora mismo y darte un beso enooooorme ❤️"
+},
 
   {
     titulo: "Por si hoy me echas de menos",
