@@ -92,6 +92,15 @@
     letter-spacing: 3px;
     color: #a18b76;
   }
+
+  .roulette-section-heading {
+    text-align: left;
+    margin-bottom: 35px;
+  }
+
+  .roulette-section-heading .roulette-eyebrow {
+    margin: 0;
+  }
   
   .roulette-section h2 {
     font-family: 'Playfair Display', serif;
@@ -102,7 +111,7 @@
   
   .roulette-intro {
     max-width: 420px;
-    margin: 0 auto 35px;
+    margin: 0;
     line-height: 1.8;
     color: #777067;
   }
@@ -203,7 +212,7 @@
 
 .timezone-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   max-width: 760px;
   margin: 28px auto 0;
   background: #fffdf9;

@@ -286,7 +286,8 @@ function actualizarRelojes() {
   const ahora = new Date();
   const zonas = [
     ["spainTime", "spainDate", "Europe/Madrid", "es-ES"],
-    ["melbourneTime", "melbourneDate", "Australia/Melbourne", "es-AU"]
+    ["melbourneTime", "melbourneDate", "Australia/Melbourne", "es-AU"],
+    ["brisbaneTime", "brisbaneDate", "Australia/Brisbane", "es-AU"]
   ];
 
   zonas.forEach(([timeId, dateId, zone, locale]) => {
@@ -525,9 +526,29 @@ const capitulos = [
   },
 
   {
+  titulo: "La recta final",
+  descripcion: "Ya casi puedo volver a estar a tu ladito.",
+  dia: 243,
+  contenido: [
+    {
+      titulo: "Cuánto hemos vivido...",
+      texto: "Parece mentira que hayan pasado tantos meses desde que empezó esta aventura. Ha habido días más fáciles y otros en los que te habría dado lo que fuera por tenerte cerquita. Pero hemos seguido compartiendo nuestras cosas, nuestras tonterías, nuestras llamadas y nuestras ganas de volver a estar juntos. Y estoy muy orgullosa de nosotros."
+    },
+    {
+      titulo: "Ya queda muy poquito",
+      texto: "Si todo va bien, dentro de nada estaré de vuelta. Y si las cosas se complican un poquito, como mucho nos quedarán dos semanitas más. DOS SEMANAS!!! Después de todo este tiempo, eso no es nada. Tengo unas ganas increíbles de volver a abrazarte, darte besitos y contarte mil cosas en persona."
+    },
+    {
+      titulo: "Esto no acaba aquí",
+      texto: "Aunque termine esta aventura en Australia, nuestra historia sigue. Nos quedan muchísimos viajes, planes, domingos de sofá, restaurantes por probar, risas y una vida entera de cosas por compartir. Esto solo habrá sido una etapa más de todas las que nos quedan."
+    }
+  ],
+  sorpresa: "Ve preparando los brazos porque pienso recuperar TODOS los abrazos pendientes. Te quiero muchísimo, mi Dani. Ya casi estoy en casita. ❤️"
+},
+  {
     titulo: "El final de la distancia",
     descripcion: "El último capítulo de esta aventura. ❤️",
-    dia: 243,
+    dia: 261,
     contenido: [
       {
         titulo: "Lo hemos conseguido",
