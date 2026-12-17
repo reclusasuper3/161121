@@ -175,4 +175,32 @@
     border-top: 1px solid #ded7cb;
   }
 }
+
+.modal-card {
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 2;
+  margin: -32px -32px 0 0;
+  background: var(--paper);
+  border-radius: 50%;
+}
+
+.modal-card img,
+.chapter-image {
+  display: block;
+  max-width: 100%;
+  max-height: 55vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 18px auto;
+}
   

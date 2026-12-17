@@ -1,6 +1,6 @@
 // D + T — todo el contenido queda preparado antes del viaje.
 // Fecha de salida: 13 enero 2027. Reencuentro estimado: 13 septiembre 2027.
-const FECHA_SALIDA = "2027-01-13";
+const FECHA_SALIDA = "2026-01-13";
 const FECHA_REGRESO = "2027-05-01";
 const MS_DIA = 24 * 60 * 60 * 1000;
 
@@ -106,83 +106,84 @@ const mensajes = [
   "No importa dónde estemos: siempre somos D + T."
 ];
 
-// todo check important dates
-const misiones = [
-  ["La foto del día", "Haz una foto de algo que te haya gustado hoy. Guárdala para enseñármela cuando hablemos.", 0],
+const misiones = [ 
+  ["La foto que me falta", "Busca una foto nuestra que tengas guardada y que no hayamos mirado en mucho tiempo. Cuéntame qué recuerdas de ese momento.", 0],
 
-  ["Elige nuestra cita", "Piensa qué plan quieres que hagamos en cuanto volvamos a estar juntos.", 7],
+  ["Un paseo por nosotros", "Sal a dar un paseo por algún sitio que te guste y mándame fotos de lo que vayas viendo. Quiero sentir que estoy paseando contigo.", 0],
 
-  ["Un recuerdo desbloqueado", "Busca una foto nuestra antigua y acuérdate de qué pasó ese día. Cuéntame qué es lo que más recuerdas.", 14],
+  ["Expediente Dani", "Describe nuestra relación como si fueras el presidente de la comunidad de Aquí no hay quien viva. Necesito un informe serio y profesional.", 0],
 
-  ["Banda sonora", "Elige una canción que te recuerde a nosotros. Luego me cuentas por qué.", 21],
+  ["El reportero de España", "Cuéntame tres cosas que hayan pasado hoy en tu día. Quiero el resumen completo, incluso los detalles más insignificantes.", 0],
 
-  ["La pregunta importante", "¿Qué es lo primero que quieres hacer cuando nos abracemos? Piensa en todos los detalles.", 28],
+  ["El restaurante pendiente", "Elige un restaurante al que quieras llevarme cuando vuelva. Investiga qué pediríamos y por qué tenemos que ir sí o sí.", 0],
 
-  ["Expediente Dani", "Describe nuestra relación como si fueras el presidente de la comunidad de Aquí no hay quien viva.", 35],
+  ["Un día conmigo", "Descríbeme cómo sería tu día ideal si yo estuviera ahora mismo contigo. Desde que nos despertamos hasta que nos dormimos.", 0],
 
-  ["Un plan australiano", "Haz algo nuevo esta semana. Quiero una historia que todavía no me hayas contado.", 42],
+  ["El detective", "Encuentra algo por casa que te recuerde a mí y mándame una foto. Quiero saber qué historia hay detrás.", 0],
 
-  ["El top 5", "Haz mentalmente un top 5 de tus momentos favoritos conmigo. A ver si coincidimos en alguno.", 49],
+  ["Banda sonora", "Elige una canción que te recuerde a nosotros últimamente. Luego me cuentas por qué la has elegido.", 0],
 
-  ["Mensaje al futuro", "Piensa qué le dirías al Dani que estará leyendo esto el día antes de volver.", 56],
+  ["El reto de la imitación", "Imita alguna frase, gesto o manía mía y grábate. Quiero comprobar si todavía te acuerdas de cómo soy.", 0],
 
-  ["Cuenta atrás emocional", "Elige qué comida, película o plan tiene que inaugurar nuestro reencuentro.", 63],
+  ["La pregunta prohibida", "Hazme tres preguntas que siempre hayas querido hacerme, pero que nunca se te hayan ocurrido.", 0],
 
-  ["La misión abrazo", "Guarda toda la energía para el abrazo más largo de la historia.", 70],
+  ["Turista en tu propia ciudad", "Visita un sitio de España al que nunca hayas ido y mándame fotos. Quiero descubrir lugares nuevos a través de ti.", 0],
 
-  ["Último informe", "Prepara tu resumen de la aventura. Quiero todos los detalles, hasta los absurdos.", 77],
+  ["El top 5", "Haz un top 5 de tus momentos favoritos conmigo. No vale repetir los típicos, quiero ver si coincidimos.", 0],
 
-  ["Mi pequeño cotilla", "Cuéntame tres cosas que te hayan pasado esta semana y que normalmente no me contarías.", 84],
+  ["El crítico gastronómico", "Prepara o compra algo que te guste mucho, hazle una foto y escribe una crítica gastronómica como si fueras de MasterChef.", 0],
 
-  ["Si estuviéramos juntos...", "Describe cómo sería un día perfecto conmigo si hoy pudiéramos estar en el mismo sitio.", 91],
+  ["Mensaje sorpresa", "Grábame un audio contándome algo bonito que hayas pensado sobre nosotros últimamente y que todavía no me hayas dicho.", 0],
 
-  ["El reto musical", "Mándame una canción que creas que todavía no conozco y que debería escuchar sí o sí.", 98],
+  ["La misión musical", "Mándame una canción que creas que todavía no conozco y que debería escuchar sí o sí.", 0],
 
-  ["Tres razones", "Dime tres pequeñas cosas que hago y que te encantan, aunque quizás nunca me las hayas dicho.", 105],
+  ["El futuro nos espera", "Imagina cómo será nuestra vida dentro de un año. Dime tres cosas que te gustaría que hubieran pasado.", 0],
 
-  ["Turista por un día", "Enséñame mediante fotos o vídeos tres lugares de tu ciudad que te gustaría enseñarme en persona.", 112],
+  ["Mi pequeño cotilla", "Cuéntame tres cotilleos de tu semana. Pueden ser de amigos, trabajo, familia o cualquier drama que merezca ser investigado.", 0],
 
-  ["El recuerdo inesperado", "Cuéntame un momento nuestro que recuerdes mucho y que creas que yo ya he olvidado.", 119],
+  ["La cita a distancia", "Organiza una cita para los dos. Esta vez te encargas tú de elegir el plan, la hora y todos los detalles.", 0],
 
-  ["Cita sin hablar", "Envíame una foto, un vídeo o una canción que explique cómo te sientes hoy sin utilizar palabras.", 126],
+  ["El recuerdo inesperado", "Cuéntame un momento nuestro que recuerdes muchísimo y que creas que yo ya he olvidado.", 0],
 
-  ["El interrogatorio", "Hazme cinco preguntas que siempre hayas querido hacerme y que nunca se te hayan ocurrido.", 133],
+  ["El reto de los vídeos", "Graba tres vídeos cortitos durante la semana enseñándome momentos aleatorios de tu día a día. Sin prepararlos demasiado.", 0],
 
-  ["Nuestra cápsula del tiempo", "Escribe un pequeño mensaje sobre cómo estamos ahora y guárdalo para leerlo cuando volvamos a estar juntos.", 140],
+  ["Tres razones", "Dime tres pequeñas cosas que hago y que te encantan, aunque quizás nunca me las hayas dicho.", 0],
 
-  ["El ranking polémico", "Haz un ranking de nuestros cinco momentos más divertidos. ¡Y defiende tus elecciones!", 147],
+  ["La cápsula del tiempo", "Escribe un pequeño mensaje sobre cómo estamos ahora y guárdalo. Lo leeremos juntos cuando volvamos a estar cerca.", 0],
 
-  ["Un detalle inesperado", "Prepara algo pequeño para sorprenderme esta semana. No hace falta que sea material, lo importante es el detalle.", 154],
+  ["El interrogatorio", "Prepara cinco preguntas de '¿qué prefieres?' para jugar juntos. Algunas fáciles y otras que puedan acabar en una discusión absurda.", 0],
 
-  ["Nuestro próximo viaje", "Elige un destino al que te gustaría que fuéramos juntos y prepara mentalmente nuestro viaje ideal.", 161],
+  ["Un detalle inesperado", "Prepara algo pequeño para sorprenderme esta semana. No hace falta que sea material, lo importante es el detalle.", 0],
 
-  ["La confesión", "Cuéntame algo bonito que hayas pensado sobre nosotros últimamente y que todavía no me hayas dicho.", 168],
+  ["El ranking polémico", "Haz un ranking de nuestros cinco momentos más divertidos y defiende tus elecciones. No se aceptan reclamaciones.", 0],
 
-  ["El reto de los vídeos", "Graba tres vídeos cortitos durante tu semana enseñándome momentos de tu día a día.", 175],
+  ["La confesión", "Cuéntame algo que eches de menos de mí y que no sea lo típico. Quiero detalles.", 0],
 
-  ["¿Qué prefieres?", "Prepara diez preguntas de '¿qué prefieres?' para que juguemos juntos. Algunas fáciles y otras imposibles.", 182],
+  ["El museo de Dani", "Elige tres objetos que tengas cerca y que te recuerden a mí o a algún momento nuestro. Explícame su historia.", 0],
 
-  ["Nuestro museo", "Elige tres objetos que tengas cerca y que te recuerden a mí o a algún momento nuestro. Explícame su historia.", 189],
+  ["El vale especial", "Regálame un vale para hacer algo juntos cuando vuelva. Puede ser cualquier cosa, pero tendrás que cumplirlo.", 0],
 
-  ["La cita ideal", "Organiza una cita a distancia para los dos. Esta vez te encargas tú de pensar todos los detalles.", 196],
+  ["La playlist oficial", "Crea una playlist con cinco canciones que representen nuestra historia y ponle un nombre especial.", 0],
 
-  ["Carta de amor", "Escríbeme unas líneas explicándome qué es lo que más te gusta de lo que estamos construyendo juntos.", 203],
+  ["El plan secreto", "Piensa una sorpresa que te gustaría prepararme cuando vuelva. No tienes que hacerla todavía, pero quiero saber de qué va.", 0],
 
-  ["El futuro nos espera", "Imagina cómo será nuestra vida dentro de un año. Cuéntame tres cosas que te gustaría que hubieran pasado.", 210],
+  ["El protagonista", "Haz una foto de algo que te haya hecho sonreír hoy. Quiero ver las pequeñas cosas que hacen que tu día sea especial.", 0],
 
-  ["El reto de la imitación", "Imita alguna frase, gesto o manía mía y grábate. Quiero comprobar lo bien que me conoces.", 217],
+  ["Si estuviéramos juntos...", "Describe qué estaríamos haciendo ahora mismo si yo estuviera en España contigo. Quiero todos los detalles.", 0],
 
-  ["Una playlist para nosotros", "Crea una pequeña playlist con cinco canciones que representen nuestra historia y ponle un nombre especial.", 224],
+  ["El reto de los recuerdos", "Dime cinco cosas de nuestra relación que te gustaría que nunca cambiasen.", 0],
 
-  ["Lo que he aprendido", "Dime tres cosas que hayas aprendido sobre ti o sobre nuestra relación durante este tiempo a distancia.", 231],
+  ["Una cita pendiente", "Elige una actividad que nunca hayamos hecho juntos y que quieras probar conmigo. Tiene que ser algo que podamos cumplir.", 0],
 
-  ["El vale especial", "Regálame un vale para hacer algo juntos cuando nos veamos. Puede ser cualquier cosa, pero tienes que cumplirlo.", 238],
+  ["Lo que he aprendido", "Dime tres cosas que hayas aprendido sobre ti o sobre nuestra relación durante este tiempo separados.", 0],
 
-  ["La recta final", "Busca una foto nuestra que te haga sonreír automáticamente. Quiero saber por qué la has elegido.", 245],
+  ["La carta de amor", "Escríbeme unas líneas explicándome qué es lo que más te gusta de lo que estamos construyendo juntos.", 0],
 
-  ["Preparando el reencuentro", "Haz una lista de diez cosas que quieres hacer conmigo cuando por fin estemos juntos otra vez.", 252],
+  ["El abrazo pendiente", "Describe cómo te imaginas nuestro próximo abrazo. Tienes que recrearte en los detalles, no vale responder simplemente 'muy fuerte'.", 0],
 
-  ["Ya casi estamos", "Piensa en todo lo que hemos vivido estos meses y dime qué es lo que más orgulloso te hace sentir de nosotros.", 259]
+  ["El último informe", "Haz un resumen de todo lo que has vivido mientras he estado fuera. Quiero anécdotas, cotilleos, momentos buenos y malos y absolutamente todo.", 0],
+
+  ["Cuenta atrás", "Haz una lista de diez cosas que quieres hacer conmigo cuando vuelva. Elige cuál será la primera y justifica tu decisión.", 0]
 ];
 
 const plans = [
@@ -307,7 +308,7 @@ const capitulos = [
         imagen: "assets/fotos/capitulos/foto1.jpg"
       }
     ],
-    sorpresa: "Que si tuviera que volver a elegir, volvería a elegirte a ti."
+    sorpresa: "Si tuviera que volver a elegir, volvería a elegirte a ti."
   },
 
   {
@@ -317,24 +318,24 @@ const capitulos = [
     contenido: [
       {
         titulo: "¿Te acuerdas de...?",
-        texto: "Hay momentos que quizás parecen pequeños, pero que para mí significan muchísimo. Desde nuestros primeros planes hasta las tonterías que solo nosotros entendemos."
+        texto: "Contigo todo es especial, desde nuestros primeros planes hasta las tonterías que solo nosotros entendemos (que no son pocas)."
       },
       {
         titulo: "Un recuerdo especial",
-        texto: "Este día siempre me sacará una sonrisa.",
-        imagen: "imagenes/recuerdo1.jpg"
+        texto: "Este día siempre me sacará una sonrisa. Te amooooooo.",
+        imagen: "assets/fotos/capitulos/foto2.jpg"
       },
       {
         titulo: "Otro de nuestros momentos",
-        texto: "Ojalá pudiéramos repetirlo ahora mismo.",
-        imagen: "imagenes/recuerdo2.jpg"
+        texto: "Ojalá pudiéramos repetirlo ahora mismo. A ver si te acuerdas dónde es!!!",
+        imagen: "assets/fotos/capitulos/foto3.jpg"
       }
     ],
-    sorpresa: "Mi recuerdo favorito contigo es uno de esos que podría repetir mil veces."
+    sorpresa: "Me has hecho feliz desde el primer día. Gracias por ser tú."
   },
 
   {
-    titulo: "La banda sonora de nosotros",
+    titulo: "Nuestra banda sonora",
     descripcion: "Hay canciones que tienen nuestra historia.",
     dia: 59,
     contenido: [
@@ -344,14 +345,14 @@ const capitulos = [
       },
       {
         titulo: "Nuestra canción",
-        texto: "Esta siempre me recordará a nosotros.",
-        enlace: "https://open.spotify.com/",
+        texto: "Esta siempre me recordará a ti.",
+        enlace: "https://open.spotify.com/intl-es/track/7e9ECeswuPlEwVFNiFOXv4?si=87cba0c87d43499c",
         nombre: "Escuchar nuestra canción ♫"
       },
       {
         titulo: "Una canción para ti",
         texto: "Esta me hace pensar especialmente en ti.",
-        enlace: "https://open.spotify.com/",
+        enlace: "https://open.spotify.com/intl-es/track/1fvBJjZxO87mIIv1vfpznW?si=16bede08ec574d8f",
         nombre: "Escuchar otra canción ♫"
       }
     ],
@@ -370,13 +371,13 @@ const capitulos = [
       {
         titulo: "Cosas que tenemos pendientes",
         items: [
-          "Hacer un viaje juntos sin mirar el reloj.",
-          "Ver una película abrazados en el sofá.",
+          "Hacer una competición de crossfit juntos.",
           "Probar un restaurante nuevo.",
           "Hacer una escapada improvisada.",
-          "Ver un atardecer juntos.",
+          "Ver un atardecer juntos (amanecer no, que ya sé como eres...).",
           "Perdernos por una ciudad que no conocemos.",
-          "Tener un domingo entero sin hacer absolutamente nada."
+          "Tener un domingo entero en nuestra casita.",
+          "Obviamente, CASARNOOOOOOOS!!!!"
         ]
       }
     ],
@@ -397,11 +398,16 @@ const capitulos = [
         items: [
           "Tu manera de hacerme reír.",
           "Cómo me miras.",
-          "Las tonterías que dices.",
+          "Las tonterías que dices (aunque a veces me canse de tus bromitas).",
           "Lo bien que me haces sentir.",
           "Tu forma de cuidarme.",
           "Que puedo ser yo misma contigo.",
-          "Todas esas pequeñas manías que tienes."
+          "Todas esas pequeñas manías que tienes.",
+          "Que me escuchas incluso cuando digo tonterías.",
+          "Que me haces sentir especial.",
+          "Que me quieres tal y como soy (no????).",
+          "Que me haces sentir que todo es posible.",
+          "Que me haces sentir que estoy en casa, incluso estando lejos."
         ]
       }
     ],
@@ -410,7 +416,7 @@ const capitulos = [
 
   {
     titulo: "Dos lugares, una historia",
-    descripcion: "Girona y Melbourne.",
+    descripcion: "Girona y Australia.",
     dia: 151,
     contenido: [
       {
@@ -447,7 +453,7 @@ const capitulos = [
         texto: "Piensa en alguna de nuestras tonterías. Seguro que hay alguna que todavía consigue hacerte reír."
       }
     ],
-    sorpresa: "Este mensaje viene acompañado de un abrazo enorme que tendrás que cobrar en persona."
+    sorpresa: "Este mensaje viene acompañado de un abrazo enorme que tendrás que cobrar en persona!!!"
   },
 
   {
@@ -474,7 +480,7 @@ const capitulos = [
     contenido: [
       {
         titulo: "Lo hemos conseguido",
-        texto: "Han sido meses de videollamadas, mensajes, horarios complicados, ganas de abrazarnos y muchísima paciencia. Pero aquí estamos. Hemos llegado hasta el final de esta etapa."
+        texto: "Han sido meses de videollamadas, mensajes, horarios complicados, ganas de abrazarnos y muchísima paciencia. Pero aquí estamos. Hemos llegado hasta el final de esta etapa. Muchas gracias por no rendirte nunca y por seguir eligiéndome cada día."
       },
       {
         titulo: "Todo lo que hemos vivido",
@@ -566,6 +572,7 @@ function abrirCapitulo(index) {
           src="${bloque.imagen}"
           alt="${bloque.titulo}"
           class="chapter-image"
+          width="100%"
         >
       `;
     }
